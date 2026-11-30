@@ -148,7 +148,7 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 <text x="710.8" y="362" class="h3 b" textLength="16.8">*4</text>
 <text x="736.0" y="362" class="dim" textLength="25.2">+++</text>
 <text x="769.6" y="362" class="sec" textLength="67.2">Sort-CLI</text>
-<text x="845.2" y="362" class="h3 b" textLength="16.8">*4</text>
+<text x="845.2" y="362" class="h3 b" textLength="16.8">*3</text>
 <text x="870.4" y="362" class="dim" textLength="25.2">+++</text>
 <text x="904.0" y="362" class="sec" textLength="84.0">TP-RayCast</text>
 <text x="996.4" y="362" class="h3 b" textLength="16.8">*3</text>
@@ -178,7 +178,7 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 <text x="2441.2" y="362" class="h3 b" textLength="16.8">*4</text>
 <text x="2466.4" y="362" class="dim" textLength="25.2">+++</text>
 <text x="2500.0" y="362" class="sec" textLength="67.2">Sort-CLI</text>
-<text x="2575.6" y="362" class="h3 b" textLength="16.8">*4</text>
+<text x="2575.6" y="362" class="h3 b" textLength="16.8">*3</text>
 <text x="2600.8" y="362" class="dim" textLength="25.2">+++</text>
 <text x="2634.4" y="362" class="sec" textLength="84.0">TP-RayCast</text>
 <text x="2726.8" y="362" class="h3 b" textLength="16.8">*3</text>
