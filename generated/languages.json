@@ -1,9 +1,9 @@
 {
- "Pascal": "s0",
  "C": "s1",
- "Swift": "s2",
- "HTML": "s3",
+ "Pascal": "s0",
  "C++": "s4",
+ "Python": "s7",
+ "Swift": "s2",
  "JavaScript": "s5",
- "Assembly": "s6"
+ "HTML": "s3"
 }
