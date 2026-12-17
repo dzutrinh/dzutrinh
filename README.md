@@ -11,10 +11,13 @@
 </p>
 
 <p align="center">
-  <a href="https://orcid.org/0000-0002-2524-6416">ORCID</a> ·
-  <a href="https://github.com/dzutrinh/EMUFAMI">EMUFAMI</a> ·
-  <a href="https://github.com/dzutrinh/TMGDL">TMGDL</a> ·
-  <a href="https://github.com/dzutrinh/2048">2048</a> ·
-  <a href="https://github.com/dzutrinh/Color-Reduction">Color-Reduction</a> ·
-  <a href="https://github.com/dzutrinh/Sort-CLI">Sort-CLI</a>
+  <a href="https://github.com/dzutrinh/EMUFAMI"><img src="generated/disk-EMUFAMI.svg" width="19%" alt="EMUFAMI: NES emulator, all in Pascal, on the label of a floppy disk" /></a
+  ><a href="https://github.com/dzutrinh/TMGDL"><img src="generated/disk-TMGDL.svg" width="19%" alt="TMGDL: text-mode game library, on the label of a floppy disk" /></a
+  ><a href="https://github.com/dzutrinh/2048"><img src="generated/disk-2048.svg" width="19%" alt="2048: the game, for three Pascals, on the label of a floppy disk" /></a
+  ><a href="https://github.com/dzutrinh/Color-Reduction"><img src="generated/disk-Color-Reduction.svg" width="19%" alt="Color-Reduction: 24-bit pictures to 8, very fast, on the label of a floppy disk" /></a
+  ><a href="https://github.com/dzutrinh/Sort-CLI"><img src="generated/disk-Sort-CLI.svg" width="19%" alt="Sort-CLI: sorting, made visible, on the label of a floppy disk" /></a>
+</p>
+
+<p align="center">
+  <a href="https://orcid.org/0000-0002-2524-6416">ORCID</a>
 </p>

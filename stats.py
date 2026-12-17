@@ -1,4 +1,4 @@
-"""Draws the three pictures in the profile README, as text on old machines:
+"""Draws the pictures in the profile README, as text on old machines:
 
     generated/banner.svg    a home computer: my name in ASCII art with colors going
                             round, stars, "whoami" typed on its keyboard, and my
@@ -8,6 +8,8 @@
     generated/contributions.svg
                             the days of the last year, on an old monitor with a beam
                             going over it
+    generated/disk-NAME.svg a floppy disk for each of my main projects (DISKS), which
+                            links to it in the README
 
     python3 stats.py        # .github/workflows/stats.yml runs this every week
 
@@ -632,6 +634,102 @@ def contributions(calendar):
     return monitor(10, body, f"{total:,} contributions in the last year, on {busy} days", MONITOR)
 
 
+# ------------------------------------------------------------------ the disks
+
+PEN = "#33312b"  # what the labels are written with
+
+
+def robot(color):
+    """Walks to and fro."""
+    top = ["....#...", "..#####.", "..#.#.#.", "..#####.", "...###.."]
+    steps = ""
+    for i, legs in enumerate(["..#...#.", "...#.#.."]):
+        steps += f'<g class="step{i}">' + "".join(rect(2.8 * x, 2.8 * y, 2.9, 2.9, color) for y, row in enumerate(top + [legs]) for x, c in enumerate(row) if c == "#") + "</g>"
+    return f'<g class="walk">{steps}</g><path d="M0 19h108" stroke="{color}" stroke-dasharray="5 3"/>', """
+.walk { animation: walk 8s steps(17) infinite alternate; } @keyframes walk { to { transform: translateX(85px); } }
+.step0 { animation: step .5s steps(1) infinite; } .step1 { opacity: 0; animation: step .5s steps(1) -.25s infinite; }
+@keyframes step { 0% { opacity: 1; } 50% { opacity: 0; } }"""
+
+
+def shades(color):
+    """The shaded blocks of text mode, rolling by."""
+    blocks, cell = "░▒▓█▓▒", 7.2
+    line = f'<text class="roll" y="16" textLength="{5 * len(blocks) * cell:.0f}" lengthAdjust="spacingAndGlyphs" style="font-size: 14px; fill: {color}">{blocks * 5}</text>'
+    return f'<g clip-path="url(#art)">{line}</g>', f"""
+.roll {{ animation: roll 3s steps({len(blocks)}) infinite; }} @keyframes roll {{ to {{ transform: translateX({-len(blocks) * cell:.1f}px); }} }}"""
+
+
+def tiles(color):
+    """2, 0, 4 and 8 pop, one after another."""
+    out = ""
+    for i, (digit, fill) in enumerate(zip("2048", ["#efe0b8", "#eec98a", "#e6a95c", "#d98a35"])):
+        x = 23 + 21 * i
+        out += f'<g class="tile" style="transform-origin: {x}px 10px; animation-delay: {i / 4}s">{rect(x - 9, 1, 18, 18, fill, 3)}'
+        out += f'<text x="{x}" y="14.5" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #4a3a1a">{digit}</text></g>'
+    return out, "\n.tile { animation: pop 4s ease-out infinite; } @keyframes pop { 0%, 10%, 100% { transform: none; } 4% { transform: scale(1.18); } }"
+
+
+def rainbow(color):
+    """Many colors, then only six."""
+    hue = lambda i: f"hsl({12.5 * i} 62% 58%)"
+    many = "".join(rect(4.5 * i, 2, 4.6, 16, hue(i)) for i in range(24))
+    few = "".join(rect(18 * i, 2, 18.1 if i < 5 else 18, 16, hue(4 * i + 2)) for i in range(6))
+    return f'{many}<g class="few">{few}</g>', "\n.few { animation: few 5s steps(1) infinite; } @keyframes few { 0% { opacity: 0; } 45%, 100% { opacity: 1; } }"
+
+
+def bars(color):
+    """Out of order, then sorted."""
+    places = list(range(12))
+    random.Random(4).shuffle(places)
+    out = css = ""
+    for i, place in enumerate(places):
+        tall, away = 3 + 1.4 * i, f"transform: translateX({9 * (place - i)}px);"
+        out += rect(9 * i, 19 - tall, 7, tall, color, 0, f'class="b{i}"')
+        css += f"\n.b{i} {{ animation: b{i} 6s ease-in-out infinite; }} @keyframes b{i} {{ 0%, {8 + 2 * i}%, 100% {{ {away} }} {24 + 3 * i}%, 92% {{ transform: none; }} }}"
+    return out, css
+
+
+# A repository, two lines about it (up to 18 characters each), the color of its
+# disk, the stripe on its label, and what moves there. Edit these, run the
+# script, and give a new one its link in the README.
+DISKS = [
+    ("EMUFAMI", ("NES emulator,", "all in Pascal"), "#8a3f35", "#e66767", robot),
+    ("TMGDL", ("text-mode game", "library"), "#2f5d62", "#3fd09c", shades),
+    ("2048", ("the game, for", "three Pascals"), "#a9792b", "#eab63e", tiles),
+    ("Color-Reduction", ("24-bit pictures", "to 8, very fast"), "#5a4a86", "#ada3f3", rainbow),
+    ("Sort-CLI", ("sorting, made", "visible"), "#37507a", "#6eaaf2", bars),
+]
+
+
+def floppy(n, repo, lines, color, stripe, art):
+    """The n-th disk: its shutter slides open now and then, and shows the disk turning."""
+    name = repo["name"]
+    out = f'<path d="M9 5h132l14 14v140q0 5-5 5h-141q-5 0-5-5v-149q0-5 5-5z" fill="{color}" stroke="#000" stroke-opacity=".35"/>\n'
+    out += rect(34, 5, 92, 50, "#000", 2, 'opacity=".28"') + rect(76, 12, 18, 37, "#17171a", 2)
+    out += '<g clip-path="url(#slot)"><g class="spin"><circle cx="85" cy="78" r="66" fill="#2a2523"/><path d="M85 12V144M38 32L132 124M132 32L38 124" stroke="#85786f" stroke-width="5"/></g></g>\n'
+    out += f'<g class="shutter"><path d="M40 5h62v47q0 2-2 2h-58q-2 0-2-2zM48 12v37h18v-37z" fill="url(#metal)" fill-rule="evenodd" stroke="#85888d"/></g>'
+    out += "".join(rect(x, 150, 5, 8, "#000", 1, 'opacity=".5"') for x in (10, 145)) + "\n"
+
+    def write(x, y, s, size, more=""):
+        return f'<text x="{x}" y="{y}" style="font-size: {size:g}px; fill: {PEN}; {more}">{html.escape(s)}</text>'
+
+    out += rect(17, 66, 126, 92, "#f4efe0", 3) + f'<path d="M17 69q0-3 3-3h120q3 0 3 3v6h-126z" fill="{stripe}"/><path d="M22 93h116M22 106h116M22 118h116" stroke="#d8cfb6"/>\n'
+    out += write(22, 89.5, name, min(12.5, round(190 / len(name), 1)), "font-weight: 700") + "".join(write(22, 102.5 + 12.5 * i, line, 10.5) for i, line in enumerate(lines))
+    moving, css = art(color)
+    stars = repo["stargazers_count"]
+    out += f'\n<g transform="translate(26 121)">{moving}</g>\n' + write(22, 153, repo["language"] or "", 9.5, "opacity: .75") + write(138, 153, f"{stars:,} ★", 9.5, "opacity: .75; text-anchor: end") + "\n"
+    label = f"{name}: {' '.join(lines)}. {repo['language'] or 'No code'}, {stars:,} star{'' if stars == 1 else 's'}"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="168" viewBox="0 0 160 168" role="img" aria-label="{html.escape(label, quote=True)}">\n'
+        f"<style>\ntext {{ font-family: {FONT}; }}{css}\n"
+        f".shutter {{ animation: shutter 10s ease-in-out {1 + n / 2:g}s infinite; }} @keyframes shutter {{ 0%, 34%, 100% {{ transform: none; }} 5%, 28% {{ transform: translateX(28px); }} }}\n"
+        f".spin {{ transform-origin: 85px 78px; animation: spin 1.6s linear infinite; }} @keyframes spin {{ to {{ transform: rotate(360deg); }} }}\n"
+        f"@media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}\n</style>\n"
+        f'<defs><clipPath id="art"><rect width="108" height="20"/></clipPath><clipPath id="slot"><rect x="76" y="12" width="18" height="37" rx="2"/></clipPath>'
+        f'<linearGradient id="metal"><stop offset="0" stop-color="#b9bcc0"/><stop offset=".5" stop-color="#e6e8ea"/><stop offset="1" stop-color="#a5a8ad"/></linearGradient></defs>\n{out}</svg>\n'
+    )
+
+
 # ------------------------------------------------------------------- the data
 
 
@@ -707,6 +805,12 @@ def main():
     (OUT / "stats.svg").write_text(stats(USER, rows, shown, {**slots, "Other": "other"}), encoding="utf-8")
     if calendar:
         (OUT / "contributions.svg").write_text(contributions(calendar), encoding="utf-8")
+    found = {r["name"]: r for r in repos}
+    for n, (name, *disk) in enumerate(DISKS):
+        if name in found:
+            (OUT / f"disk-{name}.svg").write_text(floppy(n, found[name], *disk), encoding="utf-8")
+        else:  # renamed or gone: the last picture of it stays
+            print("no repository for the disk:", name)
     for label, value in rows:
         print(f"{value:>8,}  {label}")
     for lang, share in shown:
