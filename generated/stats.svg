@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="267" viewBox="0 0 800 267" role="img" aria-label="Stars earned: 72; Forks of my repositories: 9; Public repositories: 33; Followers: 43; Contributions in the last year: 101. Languages: C 25.8%; Pascal 19.8%; C++ 19.6%; Python 13.4%; Swift 9.7%; JavaScript 2.7%; Objective-C++ 2.0%; Other 7.1%">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="316" viewBox="0 0 800 316" role="img" aria-label="Stars earned: 72; Forks of my repositories: 9; Public repositories: 33; Followers: 43; Contributions in the last year: 102. Languages: C 25.8%; Pascal 19.8%; C++ 19.6%; Python 13.4%; Swift 9.7%; JavaScript 2.7%; Objective-C++ 2.0%; Other 7.1%">
 <style>
 text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 14px; fill: #f0efec; }
-.screen { fill: #1a1a19; stroke: #383835; }
-.bar { fill: #26262a; }
 .dim { fill: #8a897f; }
 .sec { fill: #c3c2b7; }
 .b { font-weight: 700; }
-.other { fill: #6f6e68; }
+.other { fill: #6f6e68; stroke: #6f6e68; }
+.track { fill: #62625d; }
+.fill { stroke-width: .5; }
 .h0 { fill: #6eaaf2; } .h1 { fill: #f28c5e; } .h2 { fill: #3fd09c; } .h3 { fill: #eab63e; } .h4 { fill: #ef86ae; } .h5 { fill: #58c458; } .h6 { fill: #ada3f3; } .h7 { fill: #f28585; }
-.s0 { fill: #3987e5; } .s1 { fill: #d95926; } .s2 { fill: #199e70; } .s3 { fill: #c98500; } .s4 { fill: #d55181; } .s5 { fill: #008300; } .s6 { fill: #9085e9; } .s7 { fill: #e66767; }
+.s0 { fill: #3987e5; stroke: #3987e5; } .s1 { fill: #d95926; stroke: #d95926; } .s2 { fill: #199e70; stroke: #199e70; } .s3 { fill: #c98500; stroke: #c98500; } .s4 { fill: #d55181; stroke: #d55181; } .s5 { fill: #008300; stroke: #008300; } .s6 { fill: #9085e9; stroke: #9085e9; } .s7 { fill: #e66767; stroke: #e66767; }
 .t { animation: on .01s linear backwards; }
-.fade { animation: on .5s ease-out backwards; }
 @keyframes on { from { opacity: 0; } }
 @keyframes off { to { opacity: 0; } }
 .cur { fill: #f0efec; animation: blink 1s steps(1) infinite; }
@@ -26,75 +25,66 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 * { animation: none !important; }
 .typing { display: none; }
 }
+
+text { fill: #2b2f33; } .sec { fill: #3d4247; } .dim { fill: #9aa394; } .h0 { fill: #1f5fa8; } .track { fill: #a3b3a2; }
+.s0 { fill: #2a6fc4; stroke: #2a6fc4; } .s1 { fill: #c94f20; stroke: #c94f20; } .s3 { fill: #b87900; stroke: #b87900; }
+.feed { animation: feed 3.12s steps(13) .4s backwards; }
+@keyframes feed { from { transform: translateY(235px); } }
+.busy { animation: busy .24s steps(1) .4s 13; }
+@keyframes busy { 50% { fill: #1d5c46; } }
 </style>
-<defs><clipPath id="window"><rect x="0.5" y="0.5" width="799" height="266" rx="9"/></clipPath><clipPath id="inside"><rect x="22" y="30" width="756" height="237"/></clipPath><pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".16"/></pattern><filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect class="screen" x="0.5" y="0.5" width="799" height="266" rx="9"/>
-<g clip-path="url(#window)"><rect class="bar" width="800" height="30"/></g>
-<circle cx="20" cy="15.0" r="5.5" fill="#e66767"/><circle cx="38" cy="15.0" r="5.5" fill="#c98500"/><circle cx="56" cy="15.0" r="5.5" fill="#199e70"/>
-<text class="dim" x="400.0" y="20.0" text-anchor="middle">dzutrinh — stats — 90×11</text>
-<text x="22.0" y="58" class="h2 b" textLength="100.8">dzutrinh@mac</text><text x="131.2" y="58" class="h2 b">~</text><text x="148.0" y="58" class="h2 b">%</text>
-<text x="164.8" y="58" class="" textLength="42.0">stats</text>
+<defs><linearGradient id="case" x2="0" y2="1"><stop offset="0" stop-color="#d9d2bf"/><stop offset="1" stop-color="#b5ad98"/></linearGradient><clipPath id="out"><rect width="800" height="239"/></clipPath></defs>
+<g clip-path="url(#out)"><g class="feed"><rect x="24" y="8" width="752" height="269" rx="0" fill="#f7f6ee" stroke="#c9c8bd"/><rect x="24" y="39.48" width="752" height="17.48" rx="0" fill="#dcebdc" /><rect x="24" y="74.44" width="752" height="17.48" rx="0" fill="#dcebdc" /><rect x="24" y="109.4" width="752" height="17.48" rx="0" fill="#dcebdc" /><rect x="24" y="144.36" width="752" height="17.48" rx="0" fill="#dcebdc" /><rect x="24" y="179.32" width="752" height="17.48" rx="0" fill="#dcebdc" /><rect x="24" y="214.28" width="752" height="17.48" rx="0" fill="#dcebdc" />
+<circle cx="40" cy="20" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="42" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="64" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="86" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="108" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="130" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="152" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="174" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="196" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="218" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="40" cy="240" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="20" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="42" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="64" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="86" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="108" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="130" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="152" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="174" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="196" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="218" r="4.6" fill="#3b3a36" opacity=".8"/><circle cx="760" cy="240" r="4.6" fill="#3b3a36" opacity=".8"/>
+<path d="M56 8V269M744 8V269M24 8.5H776" stroke="#b7b6aa" stroke-dasharray="3 3"/>
+<g transform="translate(31.76 -18.98) scale(0.92)">
+<text x="38.8" y="58" class="b" textLength="67.2">dzutrinh</text>
+<text x="341.2" y="58" class="" textLength="58.8">PROFILE</text><text x="408.4" y="58" class="" textLength="42.0">STATS</text>
+<text x="710.8" y="58" class="" textLength="33.6">PAGE</text><text x="752.8" y="58" class="">1</text>
 <text x="38.8" y="96" class="h0 b" textLength="16.8">--</text><text x="64.0" y="96" class="h0 b" textLength="67.2">overview</text><text x="139.6" y="96" class="h0 b" textLength="16.8">--</text>
 <text x="391.6" y="96" class="h0 b" textLength="16.8">--</text><text x="416.8" y="96" class="h0 b" textLength="84.0">languages,</text><text x="509.2" y="96" class="h0 b" textLength="16.8">by</text><text x="534.4" y="96" class="h0 b" textLength="42.0">bytes</text><text x="584.8" y="96" class="h0 b" textLength="16.8">of</text><text x="610.0" y="96" class="h0 b" textLength="33.6">code</text><text x="652.0" y="96" class="h0 b" textLength="16.8">--</text>
-<g class="fade" style="animation-delay: 0.00s"><text x="38.8" y="115" class="sec" textLength="42.0">Stars</text><text x="89.2" y="115" class="sec" textLength="50.4">earned</text>
+<text x="38.8" y="115" class="sec" textLength="42.0">Stars</text><text x="89.2" y="115" class="sec" textLength="50.4">earned</text>
 <text x="148.0" y="115" class="dim" textLength="184.8">......................</text>
 <text x="341.2" y="115" class="b" textLength="16.8">72</text>
-</g>
-<g class="fade" style="animation-delay: 0.15s"><text x="38.8" y="134" class="sec" textLength="42.0">Forks</text><text x="89.2" y="134" class="sec" textLength="16.8">of</text><text x="114.4" y="134" class="sec" textLength="16.8">my</text><text x="139.6" y="134" class="sec" textLength="100.8">repositories</text>
+<text x="38.8" y="134" class="sec" textLength="42.0">Forks</text><text x="89.2" y="134" class="sec" textLength="16.8">of</text><text x="114.4" y="134" class="sec" textLength="16.8">my</text><text x="139.6" y="134" class="sec" textLength="100.8">repositories</text>
 <text x="248.8" y="134" class="dim" textLength="92.4">...........</text>
 <text x="349.6" y="134" class="b">9</text>
-</g>
-<g class="fade" style="animation-delay: 0.30s"><text x="38.8" y="153" class="sec" textLength="50.4">Public</text><text x="97.6" y="153" class="sec" textLength="100.8">repositories</text>
+<text x="38.8" y="153" class="sec" textLength="50.4">Public</text><text x="97.6" y="153" class="sec" textLength="100.8">repositories</text>
 <text x="206.8" y="153" class="dim" textLength="126.0">...............</text>
 <text x="341.2" y="153" class="b" textLength="16.8">33</text>
-</g>
-<g class="fade" style="animation-delay: 0.45s"><text x="38.8" y="172" class="sec" textLength="75.6">Followers</text>
+<text x="38.8" y="172" class="sec" textLength="75.6">Followers</text>
 <text x="122.8" y="172" class="dim" textLength="210.0">.........................</text>
 <text x="341.2" y="172" class="b" textLength="16.8">43</text>
-</g>
-<g class="fade" style="animation-delay: 0.60s"><text x="38.8" y="191" class="sec" textLength="109.2">Contributions</text><text x="156.4" y="191" class="sec" textLength="16.8">in</text><text x="181.6" y="191" class="sec" textLength="25.2">the</text><text x="215.2" y="191" class="sec" textLength="33.6">last</text><text x="257.2" y="191" class="sec" textLength="33.6">year</text>
+<text x="38.8" y="191" class="sec" textLength="109.2">Contributions</text><text x="156.4" y="191" class="sec" textLength="16.8">in</text><text x="181.6" y="191" class="sec" textLength="25.2">the</text><text x="215.2" y="191" class="sec" textLength="33.6">last</text><text x="257.2" y="191" class="sec" textLength="33.6">year</text>
 <text x="299.2" y="191" class="dim" textLength="25.2">...</text>
-<text x="332.8" y="191" class="b" textLength="25.2">101</text>
-</g>
-<g class="fade" style="animation-delay: 0.00s"><text x="391.6" y="115" class="sec">C</text>
-<text x="500.8" y="115" class="s1" textLength="201.6">########################</text>
-
+<text x="332.8" y="191" class="b" textLength="25.2">102</text>
+<text x="391.6" y="115" class="sec">C</text>
+<text x="509.2" y="115" class="s1 fill" textLength="193.2" lengthAdjust="spacingAndGlyphs">███████████████████████</text>
 <text x="719.2" y="115" class="b" textLength="42.0">25.8%</text>
-</g>
-<g class="fade" style="animation-delay: 0.10s"><text x="391.6" y="134" class="sec" textLength="50.4">Pascal</text>
-<text x="500.8" y="134" class="s0" textLength="151.2">##################</text>
-<text x="652.0" y="134" class="dim" textLength="50.4">......</text>
+<text x="391.6" y="134" class="sec" textLength="50.4">Pascal</text>
+<text x="652.0" y="134" class="track" textLength="50.4" lengthAdjust="spacingAndGlyphs">░░░░░░</text><text x="509.2" y="134" class="s0 fill" textLength="151.2" lengthAdjust="spacingAndGlyphs">█████████████████▋</text>
 <text x="719.2" y="134" class="b" textLength="42.0">19.8%</text>
-</g>
-<g class="fade" style="animation-delay: 0.20s"><text x="391.6" y="153" class="sec" textLength="25.2">C++</text>
-<text x="500.8" y="153" class="s4" textLength="151.2">##################</text>
-<text x="652.0" y="153" class="dim" textLength="50.4">......</text>
+<text x="391.6" y="153" class="sec" textLength="25.2">C++</text>
+<text x="652.0" y="153" class="track" textLength="50.4" lengthAdjust="spacingAndGlyphs">░░░░░░</text><text x="509.2" y="153" class="s4 fill" textLength="151.2" lengthAdjust="spacingAndGlyphs">█████████████████▌</text>
 <text x="719.2" y="153" class="b" textLength="42.0">19.6%</text>
-</g>
-<g class="fade" style="animation-delay: 0.30s"><text x="391.6" y="172" class="sec" textLength="50.4">Python</text>
-<text x="500.8" y="172" class="s7" textLength="100.8">############</text>
-<text x="601.6" y="172" class="dim" textLength="100.8">............</text>
+<text x="391.6" y="172" class="sec" textLength="50.4">Python</text>
+<text x="601.6" y="172" class="track" textLength="100.8" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░</text><text x="509.2" y="172" class="s7 fill" textLength="100.8" lengthAdjust="spacingAndGlyphs">███████████▉</text>
 <text x="719.2" y="172" class="b" textLength="42.0">13.4%</text>
-</g>
-<g class="fade" style="animation-delay: 0.40s"><text x="391.6" y="191" class="sec" textLength="42.0">Swift</text>
-<text x="500.8" y="191" class="s2" textLength="75.6">#########</text>
-<text x="576.4" y="191" class="dim" textLength="126.0">...............</text>
+<text x="391.6" y="191" class="sec" textLength="42.0">Swift</text>
+<text x="576.4" y="191" class="track" textLength="126.0" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░░░░</text><text x="509.2" y="191" class="s2 fill" textLength="75.6" lengthAdjust="spacingAndGlyphs">████████▋</text>
 <text x="727.6" y="191" class="b" textLength="33.6">9.7%</text>
-</g>
-<g class="fade" style="animation-delay: 0.50s"><text x="391.6" y="210" class="sec" textLength="84.0">JavaScript</text>
-<text x="500.8" y="210" class="s5" textLength="25.2">###</text>
-<text x="526.0" y="210" class="dim" textLength="176.4">.....................</text>
+<text x="391.6" y="210" class="sec" textLength="84.0">JavaScript</text>
+<text x="526.0" y="210" class="track" textLength="176.4" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░░░░░░░░░░</text><text x="509.2" y="210" class="s5 fill" textLength="25.2" lengthAdjust="spacingAndGlyphs">██▍</text>
 <text x="727.6" y="210" class="b" textLength="33.6">2.7%</text>
-</g>
-<g class="fade" style="animation-delay: 0.60s"><text x="391.6" y="229" class="sec" textLength="100.8">Objective-C+</text>
-<text x="500.8" y="229" class="s6" textLength="16.8">##</text>
-<text x="517.6" y="229" class="dim" textLength="184.8">......................</text>
+<text x="391.6" y="229" class="sec" textLength="109.2">Objective-C++</text>
+<text x="517.6" y="229" class="track" textLength="184.8" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░░░░░░░░░░░</text><text x="509.2" y="229" class="s6 fill" textLength="16.8" lengthAdjust="spacingAndGlyphs">█▊</text>
 <text x="727.6" y="229" class="b" textLength="33.6">2.0%</text>
-</g>
-<g class="fade" style="animation-delay: 0.70s"><text x="391.6" y="248" class="sec" textLength="42.0">Other</text>
-<text x="500.8" y="248" class="other" textLength="58.8">#######</text>
-<text x="559.6" y="248" class="dim" textLength="142.8">.................</text>
+<text x="391.6" y="248" class="sec" textLength="42.0">Other</text>
+<text x="559.6" y="248" class="track" textLength="142.8" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░░░░░░</text><text x="509.2" y="248" class="other fill" textLength="58.8" lengthAdjust="spacingAndGlyphs">██████▎</text>
 <text x="727.6" y="248" class="b" textLength="33.6">7.1%</text>
 </g>
-<rect x="0" y="30" width="800" height="237" fill="url(#scan)" clip-path="url(#window)"/>
+</g></g>
+<path d="M14 245q0-8 8-8h756q8 0 8 8l13 22v36q0 12-12 12h-774q-12 0-12-12v-36z" fill="url(#case)" stroke="#8f8873"/><rect x="20" y="236" width="760" height="9" rx="4" fill="#2f2c26" /><path d="M2 267h796" stroke="#8f8873"/>
+<text x="36" y="297" style="fill: #5d5747; font-weight: 700; letter-spacing: 2px">dzutrinh</text>
+<rect x="640" y="285" width="40" height="14" rx="4" fill="#cbc4b1" stroke="#857e6a"/><rect x="688" y="285" width="40" height="14" rx="4" fill="#cbc4b1" stroke="#857e6a"/><rect x="746" y="289" width="14" height="7" rx="2" fill="#3fd09c" class="busy" stroke="#5d5747"/>
 </svg>
