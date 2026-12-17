@@ -1,18 +1,24 @@
-"""Draws the two pictures in the profile README, as text in a terminal:
+"""Draws the three pictures in the profile README, as text on old machines:
 
-    generated/banner.svg    my name in ASCII art with colors going round, stars,
-                            a typed "whoami", and my repositories scrolling by
-    generated/stats.svg     numbers from the GitHub API, and languages by bytes of code
+    generated/banner.svg    a home computer: my name in ASCII art with colors going
+                            round, stars, "whoami" typed on its keyboard, and my
+                            repositories going by on a strip below the screen
+    generated/stats.svg     a printer: numbers from the GitHub API, and languages by
+                            bytes of code, on paper that comes out a line at a time
+    generated/contributions.svg
+                            the days of the last year, on an old monitor with a beam
+                            going over it
 
     python3 stats.py        # .github/workflows/stats.yml runs this every week
 
 Every piece of text sits on a grid of character cells, so it lines up in
 whichever monospace font the reader's computer has. Forks don't count. With
 GITHUB_TOKEN set (as it is in the workflow) the stats also show the
-contributions of the last year; without it, 60 requests an hour are allowed,
-enough to run this once.
+contributions of the last year, and their picture is drawn; without it, 60
+requests an hour are allowed, enough to run this once.
 """
 
+import datetime
 import hashlib
 import html
 import json
@@ -43,7 +49,7 @@ INFO = [
 
 COLS = 90  # characters across
 CW, LH = 8.4, 19  # a cell, in pixels, for 14px text
-PAD, BAR = 22, 30  # space at the sides; the height of the title bar
+PAD, TOP = 22, 44  # space at the sides, and above the first row
 W = round(COLS * CW + 2 * PAD)
 FONT = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace"
 
@@ -53,16 +59,15 @@ TEXT = ["#6eaaf2", "#f28c5e", "#3fd09c", "#eab63e", "#ef86ae", "#58c458", "#ada3
 
 STYLE = f"""
 text {{ font-family: {FONT}; font-size: 14px; fill: #f0efec; }}
-.screen {{ fill: #1a1a19; stroke: #383835; }}
-.bar {{ fill: #26262a; }}
 .dim {{ fill: #8a897f; }}
 .sec {{ fill: #c3c2b7; }}
 .b {{ font-weight: 700; }}
-.other {{ fill: #6f6e68; }}
+.other {{ fill: #6f6e68; stroke: #6f6e68; }}
+.track {{ fill: #62625d; }}
+.fill {{ stroke-width: .5; }}
 {" ".join(f".h{i} {{ fill: {c}; }}" for i, c in enumerate(TEXT))}
-{" ".join(f".s{i} {{ fill: {c}; }}" for i, c in enumerate(MARK))}
+{" ".join(f".s{i} {{ fill: {c}; stroke: {c}; }}" for i, c in enumerate(MARK))}
 .t {{ animation: on .01s linear backwards; }}
-.fade {{ animation: on .5s ease-out backwards; }}
 @keyframes on {{ from {{ opacity: 0; }} }}
 @keyframes off {{ to {{ opacity: 0; }} }}
 .cur {{ fill: #f0efec; animation: blink 1s steps(1) infinite; }}
@@ -86,7 +91,7 @@ def x_of(col):
 
 
 def y_of(row):  # the baseline of a row
-    return BAR + 14 + row * LH + 14
+    return TOP + row * LH + 14
 
 
 def text(col, row, s, cls="", delay=None, step=0.0, y=None):
@@ -102,28 +107,145 @@ def text(col, row, s, cls="", delay=None, step=0.0, y=None):
     return out + "\n"
 
 
+def gauge(col, row, cells, fraction, cls):
+    """A bar of block characters, to an eighth of a cell, and a shaded track up to its full length."""
+    eighths = max(1, round(fraction * cells * 8))
+    full = eighths // 8
+    bar, out = "█" * full + " ▏▎▍▌▋▊▉"[eighths % 8].strip(), ""
+    for start, s, c in ((full, "░" * (cells - full), "track"), (0, bar, f"{cls} fill")):  # the track goes on under the bar's last, partial cell
+        if s:  # stretched to their cells, and a thin outline, so no gaps show between them
+            out += f'<text x="{x_of(col + start):.1f}" y="{y_of(row)}" class="{c}" textLength="{len(s) * CW:.1f}" lengthAdjust="spacingAndGlyphs">{s}</text>'
+    return out + "\n"
+
+
 def cursor(col, row):
     return f'<rect class="cur" x="{x_of(col):.1f}" y="{y_of(row) - 13}" width="{CW - 1}" height="16"/>'
 
 
-def screen(title, rows, body, label, css=""):
-    """A window of the Mac's Terminal, this many rows of text, with its size in the title as there."""
-    title = f"{title} — {COLS}×{rows}"
-    h = BAR + 14 + rows * LH + 14
+# --------------------------------------------------------------- the machines
+
+EDGE, INK = "#8f8873", "#5d5747"  # the outline of a case, and what is printed on it
+
+
+def picture(h, label, css, defs, body):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" '
         f'aria-label="{html.escape(label, quote=True)}">\n<style>{STYLE}{css}</style>\n'
-        f'<defs><clipPath id="window"><rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="9"/></clipPath>'
-        f'<clipPath id="inside"><rect x="{PAD}" y="{BAR}" width="{W - 2 * PAD}" height="{h - BAR}"/></clipPath>'
-        f'<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".16"/></pattern>'
-        f'<filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="2" result="blur"/>'
-        f'<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>\n'
-        f'<rect class="screen" x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="9"/>\n'
-        f'<g clip-path="url(#window)"><rect class="bar" width="{W}" height="{BAR}"/></g>\n'
-        + "".join(f'<circle cx="{20 + 18 * i}" cy="{BAR / 2}" r="5.5" fill="{c}"/>' for i, c in enumerate(["#e66767", "#c98500", "#199e70"]))
-        + f'\n<text class="dim" x="{W / 2}" y="{BAR / 2 + 5}" text-anchor="middle">{html.escape(title)}</text>\n'
-        f'{body}<rect x="0" y="{BAR}" width="{W}" height="{h - BAR}" fill="url(#scan)" clip-path="url(#window)"/>\n</svg>\n'
+        f'<defs><linearGradient id="case" x2="0" y2="1"><stop offset="0" stop-color="#d9d2bf"/><stop offset="1" stop-color="#b5ad98"/></linearGradient>{defs}</defs>\n'
+        f"{body}</svg>\n"
     )
+
+
+def rect(x, y, w, h, fill, r=0, more=""):
+    return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r:g}" fill="{fill}" {more}/>'
+
+
+def badge(x, y):
+    return f'<text x="{x}" y="{y}" style="fill: {INK}; font-weight: 700; letter-spacing: 2px">{html.escape(USER)}</text>\n'
+
+
+def shrink(scale, x, y, body):
+    """The body, with the top left corner of its first row at x, y."""
+    return f'<g transform="translate({x - scale * PAD:.2f} {y - scale * TOP:.2f}) scale({scale})">\n{body}</g>\n'
+
+
+def tube(left, top, right, bottom, body):
+    """The glass of a screen, which bulges a little on every side, and what's on it: (defs, drawing)."""
+    x, y = (left + right) / 2, (top + bottom) / 2
+    edge = f"M{left + 15} {top + 4} Q{x} {top - 6} {right - 15} {top + 4} Q{right - 1} {top + 5} {right} {top + 20} Q{right + 6} {y} {right} {bottom - 20} "
+    edge += f"Q{right - 1} {bottom - 5} {right - 15} {bottom - 4} Q{x} {bottom + 6} {left + 15} {bottom - 4} Q{left + 1} {bottom - 5} {left} {bottom - 20} Q{left - 6} {y} {left} {top + 20} Q{left + 1} {top + 5} {left + 15} {top + 4}Z"
+    defs = (
+        f'<clipPath id="glass"><path d="{edge}"/></clipPath>'
+        f'<linearGradient id="shine" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        f'<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".2"/></pattern>'
+    )
+    return defs, (
+        f'<path d="{edge}" fill="none" stroke="#3a372f" stroke-width="12" stroke-linejoin="round"/><path d="{edge}" fill="url(#tube)"/>\n'
+        f'<g clip-path="url(#glass)">\n{body}{rect(0, 0, W, bottom + 9, "url(#scan)")}{rect(0, 0, W, bottom + 9, "url(#shine)")}</g>\n'
+    )
+
+
+KEYS = [  # a name, and how many letters wide the key is
+    [("tab", 1.5), *((c, 1) for c in "QWERTYUIOP[]"), ("\\", 1.5)],
+    [("caps", 1.75), *((c, 1) for c in "ASDFGHJKL;'"), ("return", 2.25)],
+    [("shift", 2.25), *((c, 1) for c in "ZXCVBNM,./"), ("shift", 2.75)],
+    [("control", 2), ("option", 2), ("", 7), ("option", 2), ("control", 2)],
+]
+
+
+def computer(rows, body, tape, pressed, reading, label, css=""):
+    """A home computer, with this many rows of text on its screen and the tape on a strip below it.
+    pressed: {key: when it goes down}. reading: when the light of the drive starts and stops."""
+    bottom = round(74 + rows * LH * 0.9)
+    defs, screen = tube(40, 24, 760, bottom, shrink(0.9, 60, 42, body))
+    y = bottom + 68  # where the keyboard starts
+    out = rect(12.5, 0.5, 775, y, "url(#case)", 16, f'stroke="{EDGE}"') + "\n" + screen + badge(42, y - 26)
+    out += rect(168, y - 48, 400, 32, "#2b2822", 5, f'stroke="{EDGE}"') + rect(173, y - 44, 390, 24, "#0d1512", 3)
+    out += f'<g class="strip" clip-path="url(#strip)">\n{shrink(0.95, 178, y - 40.5, tape)}</g>\n'
+    out += rect(596, y - 42, 130, 7, "#3a372f", 2) + rect(640, y - 46, 42, 15, "#a59d87", 2, f'stroke="{EDGE}"') + rect(742, y - 43, 14, 8, "#4a1d14", 2, 'class="drive"')
+    out += f'\n<path d="M14 {y}h772l13 14v112q0 14-14 14h-770q-14 0-14-14v-112z" fill="url(#case)" stroke="{EDGE}"/><path d="M14 {y}h772l13 14h-798z" fill="#a39b85"/>\n'
+    for j, line in enumerate(KEYS):
+        x = 34
+        for name, size in line:
+            down = f' class="key" style="--at: {pressed[name]:.2f}s"' if name in pressed else ""
+            out += f"<g{down}>" + rect(x, y + 24 + 26.5 * j, size * 48.8 - 4, 23, "#efe9da" if len(name) < 2 else "#cbc4b1", 4, 'stroke="#857e6a"')
+            out += f'<text x="{x + 8:g}" y="{y + 39 + 26.5 * j}" style="font-size: 10px; fill: #4c4739">{html.escape(name)}</text></g>' if name else "</g>"
+            x += size * 48.8
+        out += "\n"
+    defs += (
+        f'<clipPath id="strip"><rect x="176" y="{y - 44}" width="384" height="24"/></clipPath><linearGradient id="tube"><stop stop-color="#141413"/></linearGradient>'
+        f'<filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="2" result="blur"/>'
+        f'<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    )
+    start, stop = reading
+    css += f"""
+.strip text {{ fill: #62e0c3; }} .strip .dim {{ fill: #2c6f60; }} .strip .h3 {{ fill: #ffc65c; }}
+.key {{ animation: press .2s ease-out var(--at); }} .key rect {{ animation: shade .2s ease-out var(--at); }}
+@keyframes press {{ 0%, 55% {{ transform: translateY(2.5px); }} }}
+@keyframes shade {{ 0%, 55% {{ fill: #a9a18b; }} }}
+.drive {{ animation: drive .4s steps(1) {start:.2f}s {round((stop - start) / 0.4)}; }}
+@keyframes drive {{ 0%, 50% {{ fill: #ff6a3d; }} 25%, 70% {{ fill: #6b2a1b; }} }}
+"""
+    return picture(y + 141, label, css, defs, out)
+
+
+PAPER = f"""
+text {{ fill: #2b2f33; }} .sec {{ fill: #3d4247; }} .dim {{ fill: #9aa394; }} .h0 {{ fill: #1f5fa8; }} .track {{ fill: #a3b3a2; }}
+.s0 {{ fill: #2a6fc4; stroke: #2a6fc4; }} .s1 {{ fill: #c94f20; stroke: #c94f20; }} .s3 {{ fill: #b87900; stroke: #b87900; }}
+"""
+
+
+def printer(rows, body, label):
+    """A printer, and this many rows of text on the striped paper that comes out of it."""
+    line = LH * 0.92
+    slot = round(36 + (rows + 0.6) * line)  # how far the paper shows
+    paper = rect(24, 8, 752, slot + 30, "#f7f6ee", 0, 'stroke="#c9c8bd"')
+    paper += "".join(rect(24, 22 + r * line, 752, line, "#dcebdc") for r in range(1, rows + 1, 2)) + "\n"
+    paper += "".join(f'<circle cx="{x}" cy="{y}" r="4.6" fill="#3b3a36" opacity=".8"/>' for x in (40, 760) for y in range(20, slot + 20, 22))
+    paper += f'\n<path d="M56 8V{slot + 30}M744 8V{slot + 30}M24 8.5H776" stroke="#b7b6aa" stroke-dasharray="3 3"/>\n' + shrink(0.92, 52, 21.5, body)
+    out = f'<g clip-path="url(#out)"><g class="feed">{paper}</g></g>\n'
+    out += f'<path d="M14 {slot + 6}q0-8 8-8h756q8 0 8 8l13 22v36q0 12-12 12h-774q-12 0-12-12v-36z" fill="url(#case)" stroke="{EDGE}"/>' + rect(20, slot - 3, 760, 9, "#2f2c26", 4)
+    out += f'<path d="M2 {slot + 28}h796" stroke="{EDGE}"/>\n' + badge(36, slot + 58)
+    out += "".join(rect(x, slot + 46, 40, 14, "#cbc4b1", 4, 'stroke="#857e6a"') for x in (640, 688)) + rect(746, slot + 50, 14, 7, "#3fd09c", 2, f'class="busy" stroke="{INK}"') + "\n"
+    steps = rows + 2
+    css = f"""{PAPER}.feed {{ animation: feed {steps * 0.24:.2f}s steps({steps}) .4s backwards; }}
+@keyframes feed {{ from {{ transform: translateY({slot - 4}px); }} }}
+.busy {{ animation: busy .24s steps(1) .4s {steps}; }}
+@keyframes busy {{ 50% {{ fill: #1d5c46; }} }}
+"""
+    return picture(slot + 77, label, css, f'<clipPath id="out"><rect width="{W}" height="{slot}"/></clipPath>', out)
+
+
+def monitor(rows, body, label, css=""):
+    """An old monitor, with this many rows of text on its screen."""
+    bottom = y_of(rows - 1) + 26
+    case = bottom + 42  # where the case ends and its foot starts
+    defs, screen = tube(23, 22, W - 23, bottom, body)
+    defs += '<radialGradient id="tube" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#15241d"/><stop offset="1" stop-color="#080d0b"/></radialGradient>'
+    out = f'<path d="M{W / 2 - 150} {case - 2}h300l26 17h-352z" fill="{EDGE}"/>\n' + rect(0.5, 0.5, W - 1, case - 1, "url(#case)", 16, f'stroke="{EDGE}"') + "\n" + screen + badge(34, case - 13)
+    out += "".join(f'<g stroke="{EDGE}" fill="#c4bca7"><circle cx="{W - 128 + 26 * i}" cy="{case - 18}" r="8"/><path d="M{W - 128 + 26 * i} {case - 25}v6"/></g>' for i in range(3))
+    out += rect(W - 50, case - 21, 16, 6, "#3fd09c", 2, f'stroke="{INK}"') + "\n"
+    return picture(case + 16, label, css, defs, out)
 
 
 # ----------------------------------------------------------------- the banner
@@ -406,25 +528,25 @@ def banner(name, repos):
             body += text(14 + m.start(), row, m.group(), "t dim" if m.group() == "|" else "t", t)
             t += 0.035
         t += 0.1
-    row += 1
+    row, done = row + 1, t
     body += f'<g class="t" style="animation-delay: {t + 0.2:.2f}s">' + text(0, row, PROMPT, "h2 b") + cursor(TYPED, row) + "</g>\n"
 
-    # The repositories with the most stars, going by along the bottom.
-    row += 2
-    tape = " +++ ".join(f"{r['name']} *{r['stargazers_count']}" for r in repos[:10]) + " +++ "
-    body += '<g clip-path="url(#inside)"><g style="animation: tape %ds linear infinite">\n' % round(len(tape) / 3.2)
-    for k in range(-(-COLS // len(tape)) + 1):
-        for m in re.finditer(r"\S+", tape):
+    # The repositories with the most stars, going by on the strip.
+    names = " +++ ".join(f"{r['name']} *{r['stargazers_count']}" for r in repos[:10]) + " +++ "
+    tape = '<g style="animation: tape %ds linear infinite">\n' % round(len(names) / 3.2)
+    for k in range(-(-COLS // len(names)) + 1):
+        for m in re.finditer(r"\S+", names):
             cls = "dim" if m.group() == "+++" else "h3 b" if m.group().startswith("*") else "sec"
-            body += text(k * len(tape) + m.start(), row, m.group(), cls)
-    body += "</g></g>\n"
+            tape += text(k * len(names) + m.start(), 0, m.group(), cls)
+    tape += "</g>\n"
 
     css = (
         f"@keyframes type {{ to {{ transform: translateX({len(command) * CW:.1f}px); }} }}\n"
-        f"@keyframes tape {{ to {{ transform: translateX({-len(tape) * CW:.1f}px); }} }}\n"
+        f"@keyframes tape {{ to {{ transform: translateX({-len(names) * CW:.1f}px); }} }}\n"
     )
     label = f"{name}. " + ". ".join(line for _, line in INFO) + "."
-    return screen(f"{USER} — whoami", row + 1, body, label, css)
+    pressed = {ch.upper(): 0.88 + 0.11 * i for i, ch in enumerate(command)}
+    return computer(row + 1, body, tape, {**pressed, "return": typed + 0.36}, (typed + 0.4, done), label, css)
 
 
 # ------------------------------------------------------------------ the stats
@@ -432,23 +554,82 @@ def banner(name, repos):
 
 def stats(name, rows, shares, slots):
     """rows: (label, number). shares: (language, fraction) from the largest, "Other" last."""
-    body = text(0, 0, PROMPT, "h2 b") + text(TYPED, 0, "stats")
+    body = text(2, 0, name, "b") + text(38, 0, "PROFILE STATS") + text(82, 0, "PAGE 1")
     body += text(2, 2, "-- overview --", "h0 b") + text(44, 2, "-- languages, by bytes of code --", "h0 b")
     for i, (label, value) in enumerate(rows):  # a label, dots, and its number at the right
         number = f"{value:,}"
         dots = "." * (38 - len(label) - len(number) - 2)
-        body += f'<g class="fade" style="animation-delay: {0.15 * i:.2f}s">'
         body += text(2, 3 + i, label, "sec") + text(2 + len(label) + 1, 3 + i, dots, "dim")
-        body += text(40 - len(number), 3 + i, number, "b") + "</g>\n"
+        body += text(40 - len(number), 3 + i, number, "b")
     longest = max(share for _, share in shares)
-    for i, (lang, share) in enumerate(shares):  # a bar of #, to the scale of the longest
-        n = max(1, round(share / longest * 24))
+    for i, (lang, share) in enumerate(shares):  # a gauge, to the scale of the longest
         percent = f"{share:.1%}" if share >= 0.001 else "<0.1%"
-        body += f'<g class="fade" style="animation-delay: {0.1 * i:.2f}s">'
-        body += text(44, 3 + i, lang[:12], "sec") + text(57, 3 + i, "#" * n, slots[lang])
-        body += text(57 + n, 3 + i, "." * (24 - n), "dim") + text(88 - len(percent), 3 + i, percent, "b") + "</g>\n"
+        body += text(44, 3 + i, lang[:13], "sec") + gauge(58, 3 + i, 23, share / longest, slots[lang])
+        body += text(88 - len(percent), 3 + i, percent, "b")
     label = "; ".join(f"{label}: {value:,}" for label, value in rows) + ". Languages: " + "; ".join(f"{lang} {share:.1%}" for lang, share in shares)
-    return screen(f"{name} — stats", 3 + max(len(rows), len(shares)), body, label)
+    return printer(3 + max(len(rows), len(shares)), body, label)
+
+
+# ---------------------------------------------------------- the contributions
+
+WEEK, DAY = 12.6, 1.25  # pixels from one week to the next; how many times wider than a character a day is
+WEEKS = 53  # what fits, and all that GitHub gives
+LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
+SHADES = "░▒▓██"  # a day of each level
+
+# Each day climbs the shades to its own; then, every 8 seconds, a beam crosses the year in 4.
+MONITOR = f"""
+.phosphor {{ fill: #8fb5a4; }}
+{" ".join(f".l{i} {{ --c: {c}; --lit: {lit}; fill: var(--c); }}" for i, (c, lit) in enumerate([("#4d5f57", "#b4d6c7"), ("#238a64", "#d8fff0"), ("#2aa277", "#d8fff0"), ("#32b988", "#d8fff0"), ("#4fe3ad", "#f2fffa")]))}
+.day {{ animation: on .01s linear calc(var(--at) + var(--k) * .1s) backwards, lit 8s linear calc(3s + var(--beam)) infinite; }}
+.climb {{ opacity: 0; animation: climb .1s linear calc(var(--at) + var(--k) * .1s); }}
+@keyframes climb {{ 0%, 99% {{ opacity: 1; }} }}
+@keyframes lit {{ 0%, 14%, 100% {{ fill: var(--c); }} 1% {{ fill: var(--lit); }} }}
+.beam {{ opacity: 0; animation: beam 8s linear 3s infinite; }}
+@keyframes beam {{ 0% {{ opacity: 1; transform: none; }} 54% {{ opacity: 1; }} 54.01%, 100% {{ opacity: 0; }} 54%, 100% {{ transform: translateX({WEEKS * WEEK * 1.08:.1f}px); }} }}
+"""
+
+
+def days(cells, cls, k):
+    """Days of one kind in a week: their rows, all with the character of shade k."""
+    if not cells:
+        return ""
+    week, rows = cells[0][0], [row for _, row in cells]
+    x = " ".join([f"{week * WEEK / DAY:.1f}"] * len(rows))
+    return f'<text class="l{k} {cls}" style="--k: {k}" x="{x}" y="{" ".join(str(y_of(row)) for row in rows)}">{SHADES[k] * len(rows)}</text>'
+
+
+def contributions(calendar):
+    """The calendar of the GraphQL API: a column for each week, Sunday at the top."""
+    weeks = [week["contributionDays"] for week in calendar["weeks"]][-WEEKS:]
+    left = x_of(7)
+    body, month = "", None
+    for w, week in enumerate(weeks[:-1]):  # a month's name over the first week that starts in it
+        first = datetime.date.fromisoformat(week[0]["date"])
+        if first.month != month and (w or first.day < 15):
+            body += f'<text class="phosphor" x="{left + w * WEEK:.1f}" y="{y_of(0)}">{first:%b}</text>'
+        month = first.month
+    for row, name in ((2, "Mon"), (4, "Wed"), (6, "Fri")):
+        body += text(3, row, name, "phosphor")
+    body += f'\n<g transform="translate({left:.1f} 0) scale({DAY} 1)">\n'
+    for w, week in enumerate(weeks):
+        level = {(w, 1 + day["weekday"]): LEVELS[day["contributionLevel"]] for day in week}
+        body += f'<g style="--at: {0.3 + 0.035 * w:.2f}s; --beam: {4 * w / WEEKS:.2f}s">'
+        for k in range(len(SHADES)):
+            body += days([c for c in level if level[c] > k], "climb", k) + days([c for c in level if level[c] == k], "day", k)
+        body += "</g>\n"
+    top, tall = y_of(1) - 15, 7 * LH
+    body += (
+        f'</g>\n<defs><linearGradient id="beam"><stop offset="0" stop-color="#4fe3ad" stop-opacity="0"/><stop offset="1" stop-color="#d8fff0" stop-opacity=".5"/></linearGradient>'
+        f'<clipPath id="year"><rect x="{left - 1:.1f}" y="{top}" width="{WEEKS * WEEK:.1f}" height="{tall}"/></clipPath></defs>'
+        f'<g clip-path="url(#year)"><rect class="beam" x="{left - 53.5:.1f}" y="{top}" width="53.5" height="{tall}" fill="url(#beam)"/></g>\n'
+    )
+    total = calendar["totalContributions"]
+    busy = sum(day["contributionCount"] > 0 for week in weeks for day in week)
+    body += text(7, 9, f"{total:,}", "l4 b") + text(8 + len(f"{total:,}"), 9, f"contributions in the last year, on {busy} days", "phosphor")
+    body += text(70, 9, "less", "phosphor") + text(81, 9, "more", "phosphor")
+    body += "".join(f'<text class="l{k}" x="{x_of(75 + k):.1f}" y="{y_of(9)}">{c}</text>' for k, c in enumerate(SHADES)) + "\n"
+    return monitor(10, body, f"{total:,} contributions in the last year, on {busy} days", MONITOR)
 
 
 # ------------------------------------------------------------------- the data
@@ -489,12 +670,14 @@ def main():
         ("Public repositories", len(repos)),
         ("Followers", user["followers"]),
     ]
+    calendar = None
     if TOKEN:
         try:
-            q = '{ user(login: "%s") { contributionsCollection { contributionCalendar { totalContributions } } } }' % USER
-            total = api("graphql", q)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-            rows.append(("Contributions in the last year", total))
-        except Exception as e:  # the picture is still worth drawing without it
+            q = "totalContributions weeks { contributionDays { date weekday contributionCount contributionLevel } }"
+            q = '{ user(login: "%s") { contributionsCollection { contributionCalendar { %s } } } }' % (USER, q)
+            calendar = api("graphql", q)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+            rows.append(("Contributions in the last year", calendar["totalContributions"]))
+        except Exception as e:  # the other pictures are still worth drawing without it
             print("no contributions:", e)
 
     size = {}
@@ -522,6 +705,8 @@ def main():
     memory.write_text(json.dumps(slots, indent=1) + "\n")
     (OUT / "banner.svg").write_text(banner(user.get("name") or USER, [r for r in repos if r["stargazers_count"]]), encoding="utf-8")
     (OUT / "stats.svg").write_text(stats(USER, rows, shown, {**slots, "Other": "other"}), encoding="utf-8")
+    if calendar:
+        (OUT / "contributions.svg").write_text(contributions(calendar), encoding="utf-8")
     for label, value in rows:
         print(f"{value:>8,}  {label}")
     for lang, share in shown:
