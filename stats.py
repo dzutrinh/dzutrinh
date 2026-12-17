@@ -22,10 +22,13 @@ import random
 import re
 import urllib.request
 
-USER = os.environ.get("GITHUB_REPOSITORY_OWNER")
+USER = os.environ.get("GITHUB_REPOSITORY_OWNER") or "dzutrinh"  # GitHub sets it in the workflow, nothing does on my Mac
 TOKEN = os.environ.get("GITHUB_TOKEN")
 CACHE = os.environ.get("STATS_CACHE")  # a folder to keep API answers in, while working on the drawing
 OUT = pathlib.Path(__file__).parent / "generated"
+
+PROMPT = f"{USER}@mac ~ %"  # the one zsh shows in the Mac's Terminal
+TYPED = len(PROMPT) + 1  # the column where a command starts
 
 # What "whoami" prints: a tag, then the line. Edit these and run the script.
 INFO = [
@@ -104,7 +107,8 @@ def cursor(col, row):
 
 
 def screen(title, rows, body, label, css=""):
-    """A terminal window of this many rows of text."""
+    """A window of the Mac's Terminal, this many rows of text, with its size in the title as there."""
+    title = f"{title} — {COLS}×{rows}"
     h = BAR + 14 + rows * LH + 14
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" '
@@ -357,7 +361,7 @@ def logo(name):
         if c == " ":
             col += SPACE
             continue
-        out += f'\n<g style="animation-delay: {-n:g}s">'  # each letter a step further round the colors: a wave
+        out += f'\n<g class="h{n % len(TEXT)}" style="animation-delay: {-n:g}s">'  # a step further round the colors: a wave; the class is for when nothing moves
         for j, (art, shades) in enumerate(LETTERS[c]):
             for m in re.finditer(r"([123])\1*", shades):  # the characters next to each other of one brightness
                 run = art[m.start() : m.end()]
@@ -371,7 +375,8 @@ def logo(name):
 def banner(name, repos):
     body = logo(name)
 
-    rng = random.Random(1986)  # the same sky every time
+    rng = random.Random(1985)  # the same sky every time
+    shapes = ".+*.'"  # out here because Python before 3.12 allows no backslash inside an f-string's {}
     taken = set()
     for _ in range(40):
         c, r = rng.randrange(COLS), rng.choice([0, 7])
@@ -379,18 +384,18 @@ def banner(name, repos):
             taken |= {(c - 1, r), (c, r), (c + 1, r)}
             body += (
                 f'<text class="star h{rng.choice([0, 0, 3, 4, 6])}" x="{x_of(c):.1f}" y="{y_of(r)}" '
-                f'style="animation-delay: {-rng.uniform(0, 3.2):.2f}s">{rng.choice(".+*.\'")}</text>\n'
+                f'style="animation-delay: {-rng.uniform(0, 3.2):.2f}s">{rng.choice(shapes)}</text>\n'
             )
 
-    # C:\> whoami, typed, and what it prints, a word at a time.
+    # whoami, typed at the prompt, and what it prints, a word at a time.
     row, t, command = 8, 0.9, "whoami"
-    body += text(0, row, "C:\\>", "h2 b")
+    body += text(0, row, PROMPT, "h2 b")
     for i, ch in enumerate(command):
-        body += text(5 + i, row, ch, "t", t + 0.11 * i)
+        body += text(TYPED + i, row, ch, "t", t + 0.11 * i)
     typed = t + 0.11 * len(command)
     body += (
         f'<g class="typing" style="animation: off .01s linear {typed + 0.45:.2f}s forwards">'
-        f'<g style="animation: type {typed - t:.2f}s steps({len(command)}) {t:.2f}s forwards">{cursor(5, row)}</g></g>\n'
+        f'<g style="animation: type {typed - t:.2f}s steps({len(command)}) {t:.2f}s forwards">{cursor(TYPED, row)}</g></g>\n'
     )
     t = typed + 0.55
     for i, (tag, line) in enumerate(INFO):
@@ -402,7 +407,7 @@ def banner(name, repos):
             t += 0.035
         t += 0.1
     row += 1
-    body += f'<g class="t" style="animation-delay: {t + 0.2:.2f}s">' + text(0, row, "C:\\>", "h2 b") + cursor(5, row) + "</g>\n"
+    body += f'<g class="t" style="animation-delay: {t + 0.2:.2f}s">' + text(0, row, PROMPT, "h2 b") + cursor(TYPED, row) + "</g>\n"
 
     # The repositories with the most stars, going by along the bottom.
     row += 2
@@ -419,7 +424,7 @@ def banner(name, repos):
         f"@keyframes tape {{ to {{ transform: translateX({-len(tape) * CW:.1f}px); }} }}\n"
     )
     label = f"{name}. " + ". ".join(line for _, line in INFO) + "."
-    return screen(f"{USER} : README.EXE", row + 1, body, label, css)
+    return screen(f"{USER} — whoami", row + 1, body, label, css)
 
 
 # ------------------------------------------------------------------ the stats
@@ -427,7 +432,7 @@ def banner(name, repos):
 
 def stats(name, rows, shares, slots):
     """rows: (label, number). shares: (language, fraction) from the largest, "Other" last."""
-    body = text(0, 0, "C:\\>", "h2 b") + text(5, 0, "stats")
+    body = text(0, 0, PROMPT, "h2 b") + text(TYPED, 0, "stats")
     body += text(2, 2, "-- overview --", "h0 b") + text(44, 2, "-- languages, by bytes of code --", "h0 b")
     for i, (label, value) in enumerate(rows):  # a label, dots, and its number at the right
         number = f"{value:,}"
@@ -443,7 +448,7 @@ def stats(name, rows, shares, slots):
         body += text(44, 3 + i, lang[:12], "sec") + text(57, 3 + i, "#" * n, slots[lang])
         body += text(57 + n, 3 + i, "." * (24 - n), "dim") + text(88 - len(percent), 3 + i, percent, "b") + "</g>\n"
     label = "; ".join(f"{label}: {value:,}" for label, value in rows) + ". Languages: " + "; ".join(f"{lang} {share:.1%}" for lang, share in shares)
-    return screen(f"{name} : STATS.EXE", 3 + max(len(rows), len(shares)), body, label)
+    return screen(f"{name} — stats", 3 + max(len(rows), len(shares)), body, label)
 
 
 # ------------------------------------------------------------------- the data
