@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="267" viewBox="0 0 800 267" role="img" aria-label="Stars earned: 71; Forks of my repositories: 9; Public repositories: 33; Followers: 43; Contributions in the last year: 100. Languages: C 25.8%; Pascal 19.8%; C++ 19.6%; Python 13.4%; Swift 9.7%; JavaScript 2.7%; HTML 1.9%; Other 7.2%">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="267" viewBox="0 0 800 267" role="img" aria-label="Stars earned: 72; Forks of my repositories: 9; Public repositories: 33; Followers: 43; Contributions in the last year: 101. Languages: C 25.8%; Pascal 19.8%; C++ 19.6%; Python 13.4%; Swift 9.7%; JavaScript 2.7%; Objective-C++ 2.0%; Other 7.1%">
 <style>
 text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 14px; fill: #f0efec; }
 .screen { fill: #1a1a19; stroke: #383835; }
@@ -31,14 +31,14 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 <rect class="screen" x="0.5" y="0.5" width="799" height="266" rx="9"/>
 <g clip-path="url(#window)"><rect class="bar" width="800" height="30"/></g>
 <circle cx="20" cy="15.0" r="5.5" fill="#e66767"/><circle cx="38" cy="15.0" r="5.5" fill="#c98500"/><circle cx="56" cy="15.0" r="5.5" fill="#199e70"/>
-<text class="dim" x="400.0" y="20.0" text-anchor="middle">dzutrinh : STATS.EXE</text>
-<text x="22.0" y="58" class="h2 b" textLength="33.6">C:\&gt;</text>
-<text x="64.0" y="58" class="" textLength="42.0">stats</text>
+<text class="dim" x="400.0" y="20.0" text-anchor="middle">dzutrinh — stats — 90×11</text>
+<text x="22.0" y="58" class="h2 b" textLength="100.8">dzutrinh@mac</text><text x="131.2" y="58" class="h2 b">~</text><text x="148.0" y="58" class="h2 b">%</text>
+<text x="164.8" y="58" class="" textLength="42.0">stats</text>
 <text x="38.8" y="96" class="h0 b" textLength="16.8">--</text><text x="64.0" y="96" class="h0 b" textLength="67.2">overview</text><text x="139.6" y="96" class="h0 b" textLength="16.8">--</text>
 <text x="391.6" y="96" class="h0 b" textLength="16.8">--</text><text x="416.8" y="96" class="h0 b" textLength="84.0">languages,</text><text x="509.2" y="96" class="h0 b" textLength="16.8">by</text><text x="534.4" y="96" class="h0 b" textLength="42.0">bytes</text><text x="584.8" y="96" class="h0 b" textLength="16.8">of</text><text x="610.0" y="96" class="h0 b" textLength="33.6">code</text><text x="652.0" y="96" class="h0 b" textLength="16.8">--</text>
 <g class="fade" style="animation-delay: 0.00s"><text x="38.8" y="115" class="sec" textLength="42.0">Stars</text><text x="89.2" y="115" class="sec" textLength="50.4">earned</text>
 <text x="148.0" y="115" class="dim" textLength="184.8">......................</text>
-<text x="341.2" y="115" class="b" textLength="16.8">71</text>
+<text x="341.2" y="115" class="b" textLength="16.8">72</text>
 </g>
 <g class="fade" style="animation-delay: 0.15s"><text x="38.8" y="134" class="sec" textLength="42.0">Forks</text><text x="89.2" y="134" class="sec" textLength="16.8">of</text><text x="114.4" y="134" class="sec" textLength="16.8">my</text><text x="139.6" y="134" class="sec" textLength="100.8">repositories</text>
 <text x="248.8" y="134" class="dim" textLength="92.4">...........</text>
@@ -54,7 +54,7 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 </g>
 <g class="fade" style="animation-delay: 0.60s"><text x="38.8" y="191" class="sec" textLength="109.2">Contributions</text><text x="156.4" y="191" class="sec" textLength="16.8">in</text><text x="181.6" y="191" class="sec" textLength="25.2">the</text><text x="215.2" y="191" class="sec" textLength="33.6">last</text><text x="257.2" y="191" class="sec" textLength="33.6">year</text>
 <text x="299.2" y="191" class="dim" textLength="25.2">...</text>
-<text x="332.8" y="191" class="b" textLength="25.2">100</text>
+<text x="332.8" y="191" class="b" textLength="25.2">101</text>
 </g>
 <g class="fade" style="animation-delay: 0.00s"><text x="391.6" y="115" class="sec">C</text>
 <text x="500.8" y="115" class="s1" textLength="201.6">########################</text>
@@ -86,15 +86,15 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 <text x="526.0" y="210" class="dim" textLength="176.4">.....................</text>
 <text x="727.6" y="210" class="b" textLength="33.6">2.7%</text>
 </g>
-<g class="fade" style="animation-delay: 0.60s"><text x="391.6" y="229" class="sec" textLength="33.6">HTML</text>
-<text x="500.8" y="229" class="s3" textLength="16.8">##</text>
+<g class="fade" style="animation-delay: 0.60s"><text x="391.6" y="229" class="sec" textLength="100.8">Objective-C+</text>
+<text x="500.8" y="229" class="s6" textLength="16.8">##</text>
 <text x="517.6" y="229" class="dim" textLength="184.8">......................</text>
-<text x="727.6" y="229" class="b" textLength="33.6">1.9%</text>
+<text x="727.6" y="229" class="b" textLength="33.6">2.0%</text>
 </g>
 <g class="fade" style="animation-delay: 0.70s"><text x="391.6" y="248" class="sec" textLength="42.0">Other</text>
 <text x="500.8" y="248" class="other" textLength="58.8">#######</text>
 <text x="559.6" y="248" class="dim" textLength="142.8">.................</text>
-<text x="727.6" y="248" class="b" textLength="33.6">7.2%</text>
+<text x="727.6" y="248" class="b" textLength="33.6">7.1%</text>
 </g>
 <rect x="0" y="30" width="800" height="237" fill="url(#scan)" clip-path="url(#window)"/>
 </svg>

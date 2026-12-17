@@ -27,66 +27,67 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 .typing { display: none; }
 }
 @keyframes type { to { transform: translateX(50.4px); } }
-@keyframes tape { to { transform: translateX(-1730.4px); } }
+@keyframes tape { to { transform: translateX(-1722.0px); } }
 </style>
 <defs><clipPath id="window"><rect x="0.5" y="0.5" width="799" height="380" rx="9"/></clipPath><clipPath id="inside"><rect x="22" y="30" width="756" height="351"/></clipPath><pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".16"/></pattern><filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect class="screen" x="0.5" y="0.5" width="799" height="380" rx="9"/>
 <g clip-path="url(#window)"><rect class="bar" width="800" height="30"/></g>
 <circle cx="20" cy="15.0" r="5.5" fill="#e66767"/><circle cx="38" cy="15.0" r="5.5" fill="#c98500"/><circle cx="56" cy="15.0" r="5.5" fill="#199e70"/>
-<text class="dim" x="400.0" y="20.0" text-anchor="middle">dzutrinh : README.EXE</text>
+<text class="dim" x="400.0" y="20.0" text-anchor="middle">dzutrinh — whoami — 90×17</text>
 <g class="logo" filter="url(#glow)" transform="translate(22.0 65.1) scale(0.841)">
-<g style="animation-delay: 0s"><text class="g3" x="0.0" y="11" textLength="16.8">._</text><text class="g2" x="16.8" y="11" textLength="16.8">__</text><text class="g1" x="33.6" y="11" textLength="25.2">___</text><text class="g3" x="0.0" y="28">:</text><text class="g2" x="8.4" y="28">_</text><text class="g1" x="25.2" y="28">_</text><text class="g1" x="58.8" y="28">\</text><text class="g2" x="0.0" y="45">|</text><text class="g1" x="33.6" y="45">|</text><text class="g1" x="67.2" y="45">|</text><text class="g2" x="0.0" y="62">|</text><text class="g1" x="16.8" y="62">.</text><text class="g1" x="33.6" y="62">|</text><text class="g2" x="67.2" y="62">|</text><text class="g3" x="0.0" y="79" textLength="16.8">|.</text><text class="g1" x="25.2" y="79" textLength="16.8">__</text><text class="g2" x="42.0" y="79">_</text><text class="g3" x="50.4" y="79" textLength="16.8">_/</text><text class="g2" x="8.4" y="96" textLength="16.8">:/</text><text class="g2" x="8.4" y="113">:</text></g>
-<g style="animation-delay: -1s"><text class="g3" x="75.6" y="11" textLength="16.8">._</text><text class="g2" x="92.4" y="11" textLength="16.8">__</text><text class="g1" x="109.2" y="11" textLength="25.2">___</text><text class="g3" x="75.6" y="28">:</text><text class="g1" x="134.4" y="28">\</text><text class="g2" x="75.6" y="45">|</text><text class="g1" x="109.2" y="45">.</text><text class="g1" x="142.8" y="45">|</text><text class="g1" x="75.6" y="62">|</text><text class="g2" x="109.2" y="62">:</text><text class="g1" x="142.8" y="62">|</text><text class="g1" x="75.6" y="79" textLength="16.8">|_</text><text class="g2" x="92.4" y="79" textLength="16.8">__</text><text class="g3" x="109.2" y="79">|</text><text class="g2" x="142.8" y="79">|</text><text class="g2" x="109.2" y="96">|</text><text class="g1" x="117.6" y="96">_</text><text class="g2" x="126.0" y="96">_</text><text class="g3" x="134.4" y="96" textLength="16.8">_|</text></g>
-<g style="animation-delay: -2s"><text class="g3" x="151.2" y="11" textLength="16.8">._</text><text class="g2" x="168.0" y="11" textLength="16.8">__</text><text class="g1" x="184.8" y="11" textLength="16.8">__</text><text class="g2" x="201.6" y="11">_</text><text class="g3" x="151.2" y="28">:</text><text class="g3" x="210.0" y="28">\</text><text class="g2" x="151.2" y="45">|</text><text class="g2" x="218.4" y="45">|</text><text class="g2" x="151.2" y="62">|</text><text class="g1" x="184.8" y="62">|</text><text class="g1" x="218.4" y="62">|</text><text class="g3" x="151.2" y="79" textLength="16.8">|_</text><text class="g2" x="168.0" y="79" textLength="16.8">__</text><text class="g1" x="184.8" y="79">|</text><text class="g2" x="218.4" y="79">|</text><text class="g2" x="184.8" y="96" textLength="25.2">|__</text><text class="g3" x="210.0" y="96" textLength="16.8">_|</text></g>
-<g style="animation-delay: -3s"><text class="g3" x="226.8" y="11" textLength="16.8">._</text><text class="g2" x="243.6" y="11">_</text><text class="g1" x="252.0" y="11">_</text><text class="g2" x="226.8" y="28">:</text><text class="g1" x="243.6" y="28" textLength="25.2">__|</text><text class="g1" x="226.8" y="45">|</text><text class="g2" x="243.6" y="45">:</text><text class="g1" x="260.4" y="45">|</text><text class="g1" x="226.8" y="62">|</text><text class="g1" x="260.4" y="62">|</text><text class="g1" x="226.8" y="79">|</text><text class="g2" x="260.4" y="79">|</text><text class="g1" x="226.8" y="96" textLength="16.8">|_</text><text class="g2" x="243.6" y="96">_</text><text class="g3" x="252.0" y="96" textLength="16.8">_|</text></g>
-<g style="animation-delay: -4s"><text class="g3" x="268.8" y="11" textLength="16.8">._</text><text class="g2" x="285.6" y="11" textLength="16.8">__</text><text class="g1" x="302.4" y="11" textLength="33.6">____</text><text class="g3" x="268.8" y="28">:</text><text class="g1" x="285.6" y="28" textLength="33.6">.___</text><text class="g2" x="319.2" y="28" textLength="16.8">_/</text><text class="g2" x="268.8" y="45">|</text><text class="g1" x="285.6" y="45">:</text><text class="g1" x="302.4" y="45" textLength="25.2">_/\</text><text class="g1" x="268.8" y="62">|</text><text class="g1" x="302.4" y="62">/</text><text class="g2" x="327.6" y="62">\</text><text class="g2" x="268.8" y="79" textLength="16.8">|_</text><text class="g1" x="285.6" y="79" textLength="16.8">.:</text><text class="g2" x="310.8" y="79">_</text><text class="g3" x="319.2" y="79" textLength="16.8">_/</text><text class="g1" x="294.0" y="96">:</text><text class="g2" x="302.4" y="96">/</text></g>
-<g style="animation-delay: -5s"><text class="g3" x="336.0" y="11" textLength="16.8">._</text><text class="g2" x="352.8" y="11" textLength="16.8">__</text><text class="g3" x="336.0" y="28">|</text><text class="g1" x="369.6" y="28">|</text><text class="g2" x="336.0" y="45">|</text><text class="g1" x="369.6" y="45">|</text><text class="g1" x="336.0" y="62">|</text><text class="g2" x="369.6" y="62">|</text><text class="g3" x="378.0" y="62" textLength="16.8">/\</text><text class="g1" x="336.0" y="79">|</text><text class="g2" x="369.6" y="79">/</text><text class="g2" x="394.8" y="79">\</text><text class="g1" x="336.0" y="96" textLength="42.0">|____</text><text class="g2" x="378.0" y="96">_</text><text class="g3" x="386.4" y="96" textLength="16.8">_/</text></g>
-<g style="animation-delay: -6s"><text class="g3" x="436.8" y="11" textLength="16.8">._</text><text class="g2" x="453.6" y="11" textLength="16.8">__</text><text class="g1" x="470.4" y="11" textLength="16.8">__</text><text class="g2" x="487.2" y="11">_</text><text class="g3" x="436.8" y="28">:</text><text class="g3" x="495.6" y="28">\</text><text class="g2" x="436.8" y="45">|</text><text class="g2" x="504.0" y="45">|</text><text class="g2" x="436.8" y="62">|</text><text class="g1" x="470.4" y="62">|</text><text class="g1" x="504.0" y="62">|</text><text class="g3" x="436.8" y="79" textLength="16.8">|_</text><text class="g2" x="453.6" y="79" textLength="16.8">__</text><text class="g1" x="470.4" y="79">|</text><text class="g2" x="504.0" y="79">|</text><text class="g2" x="470.4" y="96" textLength="25.2">|__</text><text class="g3" x="495.6" y="96" textLength="16.8">_|</text></g>
-<g style="animation-delay: -7s"><text class="g3" x="512.4" y="11" textLength="16.8">._</text><text class="g2" x="529.2" y="11" textLength="16.8">__</text><text class="g1" x="546.0" y="11" textLength="16.8">__</text><text class="g3" x="512.4" y="28">:</text><text class="g2" x="520.8" y="28">_</text><text class="g1" x="537.6" y="28" textLength="33.6">___\</text><text class="g2" x="512.4" y="45">|</text><text class="g1" x="546.0" y="45" textLength="33.6">|___</text><text class="g1" x="512.4" y="62">|</text><text class="g1" x="546.0" y="62">/</text><text class="g1" x="571.2" y="62">|</text><text class="g2" x="512.4" y="79" textLength="16.8">|.</text><text class="g2" x="537.6" y="79">_</text><text class="g1" x="546.0" y="79">_</text><text class="g2" x="571.2" y="79">|</text><text class="g2" x="520.8" y="96" textLength="16.8">:/</text><text class="g1" x="546.0" y="96">|</text><text class="g2" x="554.4" y="96">.</text><text class="g3" x="571.2" y="96">|</text><text class="g3" x="520.8" y="113">:</text><text class="g2" x="554.4" y="113">:</text><text class="g3" x="562.8" y="113">/</text><text class="g2" x="554.4" y="130">:</text></g>
-<g style="animation-delay: -8s"><text class="g3" x="579.6" y="11" textLength="16.8">._</text><text class="g2" x="596.4" y="11" textLength="16.8">__</text><text class="g1" x="613.2" y="11">_</text><text class="g3" x="579.6" y="28">|</text><text class="g1" x="621.6" y="28" textLength="33.6">|___</text><text class="g2" x="579.6" y="45">|</text><text class="g1" x="621.6" y="45">|</text><text class="g1" x="655.2" y="45">|</text><text class="g1" x="579.6" y="62">|</text><text class="g1" x="621.6" y="62">:</text><text class="g1" x="655.2" y="62">|</text><text class="g2" x="579.6" y="79">|</text><text class="g2" x="655.2" y="79">|</text><text class="g3" x="579.6" y="96" textLength="16.8">|.</text><text class="g2" x="604.8" y="96">_</text><text class="g1" x="613.2" y="96" textLength="16.8">__</text><text class="g2" x="630.0" y="96">_</text><text class="g3" x="638.4" y="96" textLength="16.8">_/</text><text class="g2" x="588.0" y="113" textLength="16.8">:/</text><text class="g1" x="588.0" y="130">:</text></g>
-<g style="animation-delay: -9s"><text class="g3" x="663.6" y="11">_</text><text class="g2" x="672.0" y="11" textLength="16.8">__</text><text class="g1" x="688.8" y="11">_</text><text class="g1" x="722.4" y="11" textLength="16.8">__</text><text class="g2" x="739.2" y="11">_</text><text class="g3" x="747.6" y="11">_</text><text class="g3" x="663.6" y="28">\</text><text class="g1" x="697.2" y="28" textLength="25.2">\_/</text><text class="g3" x="747.6" y="28">/</text><text class="g2" x="672.0" y="45">\</text><text class="g1" x="680.4" y="45" textLength="25.2">___</text><text class="g1" x="714.0" y="45" textLength="25.2">___</text><text class="g2" x="739.2" y="45">/</text><text class="g1" x="688.8" y="62">|</text><text class="g2" x="722.4" y="62">|</text><text class="g1" x="688.8" y="79" textLength="16.8">|_</text><text class="g2" x="705.6" y="79">_</text><text class="g3" x="714.0" y="79" textLength="16.8">_|</text></g>
-<g style="animation-delay: -10s"><text class="g3" x="756.0" y="11" textLength="16.8">._</text><text class="g2" x="772.8" y="11" textLength="16.8">__</text><text class="g1" x="789.6" y="11" textLength="33.6">____</text><text class="g3" x="756.0" y="28">:</text><text class="g1" x="772.8" y="28" textLength="33.6">.___</text><text class="g2" x="806.4" y="28" textLength="16.8">_/</text><text class="g2" x="756.0" y="45">|</text><text class="g1" x="772.8" y="45">:</text><text class="g1" x="789.6" y="45" textLength="25.2">_/\</text><text class="g1" x="756.0" y="62">|</text><text class="g1" x="789.6" y="62">/</text><text class="g2" x="814.8" y="62">\</text><text class="g2" x="756.0" y="79" textLength="16.8">|_</text><text class="g1" x="772.8" y="79" textLength="16.8">.:</text><text class="g2" x="798.0" y="79">_</text><text class="g3" x="806.4" y="79" textLength="16.8">_/</text><text class="g1" x="781.2" y="96">:</text><text class="g2" x="789.6" y="96">/</text></g>
-<g style="animation-delay: -11s"><text class="g3" x="823.2" y="11" textLength="16.8">._</text><text class="g2" x="840.0" y="11" textLength="16.8">__</text><text class="g1" x="856.8" y="11" textLength="16.8">__</text><text class="g2" x="873.6" y="11">_</text><text class="g3" x="823.2" y="28">:</text><text class="g3" x="882.0" y="28">\</text><text class="g2" x="823.2" y="45">|</text><text class="g2" x="890.4" y="45">|</text><text class="g2" x="823.2" y="62">|</text><text class="g1" x="856.8" y="62">|</text><text class="g1" x="890.4" y="62">|</text><text class="g3" x="823.2" y="79" textLength="16.8">|_</text><text class="g2" x="840.0" y="79" textLength="16.8">__</text><text class="g1" x="856.8" y="79">|</text><text class="g2" x="890.4" y="79">|</text><text class="g2" x="856.8" y="96" textLength="25.2">|__</text><text class="g3" x="882.0" y="96" textLength="16.8">_|</text></g>
+<g class="h0" style="animation-delay: 0s"><text class="g3" x="0.0" y="11" textLength="16.8">._</text><text class="g2" x="16.8" y="11" textLength="16.8">__</text><text class="g1" x="33.6" y="11" textLength="25.2">___</text><text class="g3" x="0.0" y="28">:</text><text class="g2" x="8.4" y="28">_</text><text class="g1" x="25.2" y="28">_</text><text class="g1" x="58.8" y="28">\</text><text class="g2" x="0.0" y="45">|</text><text class="g1" x="33.6" y="45">|</text><text class="g1" x="67.2" y="45">|</text><text class="g2" x="0.0" y="62">|</text><text class="g1" x="16.8" y="62">.</text><text class="g1" x="33.6" y="62">|</text><text class="g2" x="67.2" y="62">|</text><text class="g3" x="0.0" y="79" textLength="16.8">|.</text><text class="g1" x="25.2" y="79" textLength="16.8">__</text><text class="g2" x="42.0" y="79">_</text><text class="g3" x="50.4" y="79" textLength="16.8">_/</text><text class="g2" x="8.4" y="96" textLength="16.8">:/</text><text class="g2" x="8.4" y="113">:</text></g>
+<g class="h1" style="animation-delay: -1s"><text class="g3" x="75.6" y="11" textLength="16.8">._</text><text class="g2" x="92.4" y="11" textLength="16.8">__</text><text class="g1" x="109.2" y="11" textLength="25.2">___</text><text class="g3" x="75.6" y="28">:</text><text class="g1" x="134.4" y="28">\</text><text class="g2" x="75.6" y="45">|</text><text class="g1" x="109.2" y="45">.</text><text class="g1" x="142.8" y="45">|</text><text class="g1" x="75.6" y="62">|</text><text class="g2" x="109.2" y="62">:</text><text class="g1" x="142.8" y="62">|</text><text class="g1" x="75.6" y="79" textLength="16.8">|_</text><text class="g2" x="92.4" y="79" textLength="16.8">__</text><text class="g3" x="109.2" y="79">|</text><text class="g2" x="142.8" y="79">|</text><text class="g2" x="109.2" y="96">|</text><text class="g1" x="117.6" y="96">_</text><text class="g2" x="126.0" y="96">_</text><text class="g3" x="134.4" y="96" textLength="16.8">_|</text></g>
+<g class="h2" style="animation-delay: -2s"><text class="g3" x="151.2" y="11" textLength="16.8">._</text><text class="g2" x="168.0" y="11" textLength="16.8">__</text><text class="g1" x="184.8" y="11" textLength="16.8">__</text><text class="g2" x="201.6" y="11">_</text><text class="g3" x="151.2" y="28">:</text><text class="g3" x="210.0" y="28">\</text><text class="g2" x="151.2" y="45">|</text><text class="g2" x="218.4" y="45">|</text><text class="g2" x="151.2" y="62">|</text><text class="g1" x="184.8" y="62">|</text><text class="g1" x="218.4" y="62">|</text><text class="g3" x="151.2" y="79" textLength="16.8">|_</text><text class="g2" x="168.0" y="79" textLength="16.8">__</text><text class="g1" x="184.8" y="79">|</text><text class="g2" x="218.4" y="79">|</text><text class="g2" x="184.8" y="96" textLength="25.2">|__</text><text class="g3" x="210.0" y="96" textLength="16.8">_|</text></g>
+<g class="h3" style="animation-delay: -3s"><text class="g3" x="226.8" y="11" textLength="16.8">._</text><text class="g2" x="243.6" y="11">_</text><text class="g1" x="252.0" y="11">_</text><text class="g2" x="226.8" y="28">:</text><text class="g1" x="243.6" y="28" textLength="25.2">__|</text><text class="g1" x="226.8" y="45">|</text><text class="g2" x="243.6" y="45">:</text><text class="g1" x="260.4" y="45">|</text><text class="g1" x="226.8" y="62">|</text><text class="g1" x="260.4" y="62">|</text><text class="g1" x="226.8" y="79">|</text><text class="g2" x="260.4" y="79">|</text><text class="g1" x="226.8" y="96" textLength="16.8">|_</text><text class="g2" x="243.6" y="96">_</text><text class="g3" x="252.0" y="96" textLength="16.8">_|</text></g>
+<g class="h4" style="animation-delay: -4s"><text class="g3" x="268.8" y="11" textLength="16.8">._</text><text class="g2" x="285.6" y="11" textLength="16.8">__</text><text class="g1" x="302.4" y="11" textLength="33.6">____</text><text class="g3" x="268.8" y="28">:</text><text class="g1" x="285.6" y="28" textLength="33.6">.___</text><text class="g2" x="319.2" y="28" textLength="16.8">_/</text><text class="g2" x="268.8" y="45">|</text><text class="g1" x="285.6" y="45">:</text><text class="g1" x="302.4" y="45" textLength="25.2">_/\</text><text class="g1" x="268.8" y="62">|</text><text class="g1" x="302.4" y="62">/</text><text class="g2" x="327.6" y="62">\</text><text class="g2" x="268.8" y="79" textLength="16.8">|_</text><text class="g1" x="285.6" y="79" textLength="16.8">.:</text><text class="g2" x="310.8" y="79">_</text><text class="g3" x="319.2" y="79" textLength="16.8">_/</text><text class="g1" x="294.0" y="96">:</text><text class="g2" x="302.4" y="96">/</text></g>
+<g class="h5" style="animation-delay: -5s"><text class="g3" x="336.0" y="11" textLength="16.8">._</text><text class="g2" x="352.8" y="11" textLength="16.8">__</text><text class="g3" x="336.0" y="28">|</text><text class="g1" x="369.6" y="28">|</text><text class="g2" x="336.0" y="45">|</text><text class="g1" x="369.6" y="45">|</text><text class="g1" x="336.0" y="62">|</text><text class="g2" x="369.6" y="62">|</text><text class="g3" x="378.0" y="62" textLength="16.8">/\</text><text class="g1" x="336.0" y="79">|</text><text class="g2" x="369.6" y="79">/</text><text class="g2" x="394.8" y="79">\</text><text class="g1" x="336.0" y="96" textLength="42.0">|____</text><text class="g2" x="378.0" y="96">_</text><text class="g3" x="386.4" y="96" textLength="16.8">_/</text></g>
+<g class="h6" style="animation-delay: -6s"><text class="g3" x="436.8" y="11" textLength="16.8">._</text><text class="g2" x="453.6" y="11" textLength="16.8">__</text><text class="g1" x="470.4" y="11" textLength="16.8">__</text><text class="g2" x="487.2" y="11">_</text><text class="g3" x="436.8" y="28">:</text><text class="g3" x="495.6" y="28">\</text><text class="g2" x="436.8" y="45">|</text><text class="g2" x="504.0" y="45">|</text><text class="g2" x="436.8" y="62">|</text><text class="g1" x="470.4" y="62">|</text><text class="g1" x="504.0" y="62">|</text><text class="g3" x="436.8" y="79" textLength="16.8">|_</text><text class="g2" x="453.6" y="79" textLength="16.8">__</text><text class="g1" x="470.4" y="79">|</text><text class="g2" x="504.0" y="79">|</text><text class="g2" x="470.4" y="96" textLength="25.2">|__</text><text class="g3" x="495.6" y="96" textLength="16.8">_|</text></g>
+<g class="h7" style="animation-delay: -7s"><text class="g3" x="512.4" y="11" textLength="16.8">._</text><text class="g2" x="529.2" y="11" textLength="16.8">__</text><text class="g1" x="546.0" y="11" textLength="16.8">__</text><text class="g3" x="512.4" y="28">:</text><text class="g2" x="520.8" y="28">_</text><text class="g1" x="537.6" y="28" textLength="33.6">___\</text><text class="g2" x="512.4" y="45">|</text><text class="g1" x="546.0" y="45" textLength="33.6">|___</text><text class="g1" x="512.4" y="62">|</text><text class="g1" x="546.0" y="62">/</text><text class="g1" x="571.2" y="62">|</text><text class="g2" x="512.4" y="79" textLength="16.8">|.</text><text class="g2" x="537.6" y="79">_</text><text class="g1" x="546.0" y="79">_</text><text class="g2" x="571.2" y="79">|</text><text class="g2" x="520.8" y="96" textLength="16.8">:/</text><text class="g1" x="546.0" y="96">|</text><text class="g2" x="554.4" y="96">.</text><text class="g3" x="571.2" y="96">|</text><text class="g3" x="520.8" y="113">:</text><text class="g2" x="554.4" y="113">:</text><text class="g3" x="562.8" y="113">/</text><text class="g2" x="554.4" y="130">:</text></g>
+<g class="h0" style="animation-delay: -8s"><text class="g3" x="579.6" y="11" textLength="16.8">._</text><text class="g2" x="596.4" y="11" textLength="16.8">__</text><text class="g1" x="613.2" y="11">_</text><text class="g3" x="579.6" y="28">|</text><text class="g1" x="621.6" y="28" textLength="33.6">|___</text><text class="g2" x="579.6" y="45">|</text><text class="g1" x="621.6" y="45">|</text><text class="g1" x="655.2" y="45">|</text><text class="g1" x="579.6" y="62">|</text><text class="g1" x="621.6" y="62">:</text><text class="g1" x="655.2" y="62">|</text><text class="g2" x="579.6" y="79">|</text><text class="g2" x="655.2" y="79">|</text><text class="g3" x="579.6" y="96" textLength="16.8">|.</text><text class="g2" x="604.8" y="96">_</text><text class="g1" x="613.2" y="96" textLength="16.8">__</text><text class="g2" x="630.0" y="96">_</text><text class="g3" x="638.4" y="96" textLength="16.8">_/</text><text class="g2" x="588.0" y="113" textLength="16.8">:/</text><text class="g1" x="588.0" y="130">:</text></g>
+<g class="h1" style="animation-delay: -9s"><text class="g3" x="663.6" y="11">_</text><text class="g2" x="672.0" y="11" textLength="16.8">__</text><text class="g1" x="688.8" y="11">_</text><text class="g1" x="722.4" y="11" textLength="16.8">__</text><text class="g2" x="739.2" y="11">_</text><text class="g3" x="747.6" y="11">_</text><text class="g3" x="663.6" y="28">\</text><text class="g1" x="697.2" y="28" textLength="25.2">\_/</text><text class="g3" x="747.6" y="28">/</text><text class="g2" x="672.0" y="45">\</text><text class="g1" x="680.4" y="45" textLength="25.2">___</text><text class="g1" x="714.0" y="45" textLength="25.2">___</text><text class="g2" x="739.2" y="45">/</text><text class="g1" x="688.8" y="62">|</text><text class="g2" x="722.4" y="62">|</text><text class="g1" x="688.8" y="79" textLength="16.8">|_</text><text class="g2" x="705.6" y="79">_</text><text class="g3" x="714.0" y="79" textLength="16.8">_|</text></g>
+<g class="h2" style="animation-delay: -10s"><text class="g3" x="756.0" y="11" textLength="16.8">._</text><text class="g2" x="772.8" y="11" textLength="16.8">__</text><text class="g1" x="789.6" y="11" textLength="33.6">____</text><text class="g3" x="756.0" y="28">:</text><text class="g1" x="772.8" y="28" textLength="33.6">.___</text><text class="g2" x="806.4" y="28" textLength="16.8">_/</text><text class="g2" x="756.0" y="45">|</text><text class="g1" x="772.8" y="45">:</text><text class="g1" x="789.6" y="45" textLength="25.2">_/\</text><text class="g1" x="756.0" y="62">|</text><text class="g1" x="789.6" y="62">/</text><text class="g2" x="814.8" y="62">\</text><text class="g2" x="756.0" y="79" textLength="16.8">|_</text><text class="g1" x="772.8" y="79" textLength="16.8">.:</text><text class="g2" x="798.0" y="79">_</text><text class="g3" x="806.4" y="79" textLength="16.8">_/</text><text class="g1" x="781.2" y="96">:</text><text class="g2" x="789.6" y="96">/</text></g>
+<g class="h3" style="animation-delay: -11s"><text class="g3" x="823.2" y="11" textLength="16.8">._</text><text class="g2" x="840.0" y="11" textLength="16.8">__</text><text class="g1" x="856.8" y="11" textLength="16.8">__</text><text class="g2" x="873.6" y="11">_</text><text class="g3" x="823.2" y="28">:</text><text class="g3" x="882.0" y="28">\</text><text class="g2" x="823.2" y="45">|</text><text class="g2" x="890.4" y="45">|</text><text class="g2" x="823.2" y="62">|</text><text class="g1" x="856.8" y="62">|</text><text class="g1" x="890.4" y="62">|</text><text class="g3" x="823.2" y="79" textLength="16.8">|_</text><text class="g2" x="840.0" y="79" textLength="16.8">__</text><text class="g1" x="856.8" y="79">|</text><text class="g2" x="890.4" y="79">|</text><text class="g2" x="856.8" y="96" textLength="25.2">|__</text><text class="g3" x="882.0" y="96" textLength="16.8">_|</text></g>
 </g>
-<text class="star h4" x="299.2" y="58" style="animation-delay: -2.75s">.</text>
-<text class="star h3" x="425.2" y="58" style="animation-delay: -2.70s">.</text>
-<text class="star h6" x="181.6" y="191" style="animation-delay: -0.01s">'</text>
-<text class="star h3" x="601.6" y="191" style="animation-delay: -0.75s">.</text>
-<text class="star h0" x="677.2" y="58" style="animation-delay: -1.89s">*</text>
-<text class="star h6" x="710.8" y="58" style="animation-delay: -0.51s">.</text>
-<text class="star h0" x="542.8" y="58" style="animation-delay: -2.55s">.</text>
-<text class="star h4" x="64.0" y="58" style="animation-delay: -3.15s">*</text>
-<text class="star h3" x="47.2" y="58" style="animation-delay: -0.42s">.</text>
-<text class="star h6" x="635.2" y="191" style="animation-delay: -1.89s">+</text>
-<text class="star h0" x="391.6" y="58" style="animation-delay: -1.15s">+</text>
-<text class="star h6" x="198.4" y="191" style="animation-delay: -2.53s">.</text>
-<text class="star h4" x="106.0" y="191" style="animation-delay: -0.98s">*</text>
-<text class="star h6" x="450.4" y="58" style="animation-delay: -2.27s">+</text>
-<text class="star h6" x="769.6" y="58" style="animation-delay: -2.47s">.</text>
-<text class="star h3" x="349.6" y="58" style="animation-delay: -2.56s">+</text>
-<text class="star h3" x="710.8" y="191" style="animation-delay: -2.26s">.</text>
-<text class="star h4" x="652.0" y="191" style="animation-delay: -0.01s">.</text>
-<text class="star h6" x="223.6" y="58" style="animation-delay: -0.87s">'</text>
-<text class="star h4" x="610.0" y="58" style="animation-delay: -1.11s">.</text>
-<text class="star h3" x="282.4" y="58" style="animation-delay: -2.52s">+</text>
-<text class="star h0" x="677.2" y="191" style="animation-delay: -2.36s">.</text>
-<text class="star h6" x="467.2" y="191" style="animation-delay: -1.86s">+</text>
-<text class="star h0" x="408.4" y="58" style="animation-delay: -0.17s">*</text>
-<text class="star h4" x="576.4" y="58" style="animation-delay: -0.32s">*</text>
-<text class="star h0" x="64.0" y="191" style="animation-delay: -2.02s">+</text>
-<text class="star h6" x="542.8" y="191" style="animation-delay: -3.13s">+</text>
-<text class="star h3" x="635.2" y="58" style="animation-delay: -0.44s">.</text>
-<text class="star h0" x="358.0" y="191" style="animation-delay: -0.52s">.</text>
-<text class="star h0" x="164.8" y="191" style="animation-delay: -0.97s">+</text>
-<text class="star h0" x="475.6" y="58" style="animation-delay: -2.63s">.</text>
-<text x="22.0" y="210" class="h2 b" textLength="33.6">C:\&gt;</text>
-<text x="64.0" y="210" class="t" style="animation-delay: 0.90s">w</text>
-<text x="72.4" y="210" class="t" style="animation-delay: 1.01s">h</text>
-<text x="80.8" y="210" class="t" style="animation-delay: 1.12s">o</text>
-<text x="89.2" y="210" class="t" style="animation-delay: 1.23s">a</text>
-<text x="97.6" y="210" class="t" style="animation-delay: 1.34s">m</text>
-<text x="106.0" y="210" class="t" style="animation-delay: 1.45s">i</text>
-<g class="typing" style="animation: off .01s linear 2.01s forwards"><g style="animation: type 0.66s steps(6) 0.90s forwards"><rect class="cur" x="64.0" y="197" width="7.4" height="16"/></g></g>
+<text class="star h3" x="450.4" y="191" style="animation-delay: -2.61s">.</text>
+<text class="star h4" x="433.6" y="191" style="animation-delay: -1.47s">+</text>
+<text class="star h0" x="509.2" y="58" style="animation-delay: -3.00s">*</text>
+<text class="star h4" x="257.2" y="58" style="animation-delay: -1.57s">*</text>
+<text class="star h0" x="668.8" y="191" style="animation-delay: -1.09s">*</text>
+<text class="star h4" x="576.4" y="58" style="animation-delay: -2.19s">'</text>
+<text class="star h3" x="517.6" y="191" style="animation-delay: -0.85s">.</text>
+<text class="star h0" x="576.4" y="191" style="animation-delay: -3.01s">'</text>
+<text class="star h4" x="601.6" y="191" style="animation-delay: -3.08s">.</text>
+<text class="star h0" x="358.0" y="191" style="animation-delay: -0.85s">.</text>
+<text class="star h0" x="450.4" y="58" style="animation-delay: -0.63s">+</text>
+<text class="star h3" x="30.4" y="191" style="animation-delay: -2.78s">.</text>
+<text class="star h6" x="626.8" y="191" style="animation-delay: -0.36s">'</text>
+<text class="star h0" x="324.4" y="191" style="animation-delay: -3.19s">'</text>
+<text class="star h0" x="391.6" y="58" style="animation-delay: -2.61s">*</text>
+<text class="star h4" x="492.4" y="58" style="animation-delay: -1.07s">'</text>
+<text class="star h0" x="64.0" y="58" style="animation-delay: -0.32s">+</text>
+<text class="star h6" x="559.6" y="58" style="animation-delay: -1.26s">.</text>
+<text class="star h4" x="148.0" y="191" style="animation-delay: -1.88s">.</text>
+<text class="star h3" x="542.8" y="191" style="animation-delay: -2.20s">.</text>
+<text class="star h6" x="610.0" y="58" style="animation-delay: -2.42s">+</text>
+<text class="star h4" x="694.0" y="191" style="animation-delay: -1.40s">.</text>
+<text class="star h3" x="408.4" y="58" style="animation-delay: -0.78s">+</text>
+<text class="star h6" x="710.8" y="58" style="animation-delay: -2.64s">.</text>
+<text class="star h6" x="416.8" y="191" style="animation-delay: -1.04s">.</text>
+<text class="star h0" x="114.4" y="191" style="animation-delay: -2.57s">'</text>
+<text class="star h0" x="299.2" y="58" style="animation-delay: -0.59s">'</text>
+<text class="star h0" x="744.4" y="58" style="animation-delay: -1.87s">.</text>
+<text class="star h4" x="89.2" y="58" style="animation-delay: -2.39s">+</text>
+<text class="star h0" x="206.8" y="191" style="animation-delay: -2.05s">.</text>
+<text class="star h0" x="341.2" y="58" style="animation-delay: -2.14s">.</text>
+<text class="star h0" x="719.2" y="191" style="animation-delay: -0.80s">.</text>
+<text x="22.0" y="210" class="h2 b" textLength="100.8">dzutrinh@mac</text><text x="131.2" y="210" class="h2 b">~</text><text x="148.0" y="210" class="h2 b">%</text>
+<text x="164.8" y="210" class="t" style="animation-delay: 0.90s">w</text>
+<text x="173.2" y="210" class="t" style="animation-delay: 1.01s">h</text>
+<text x="181.6" y="210" class="t" style="animation-delay: 1.12s">o</text>
+<text x="190.0" y="210" class="t" style="animation-delay: 1.23s">a</text>
+<text x="198.4" y="210" class="t" style="animation-delay: 1.34s">m</text>
+<text x="206.8" y="210" class="t" style="animation-delay: 1.45s">i</text>
+<g class="typing" style="animation: off .01s linear 2.01s forwards"><g style="animation: type 0.66s steps(6) 0.90s forwards"><rect class="cur" x="164.8" y="197" width="7.4" height="16"/></g></g>
 <text x="38.8" y="229" class="t b h1" textLength="84.0" style="animation-delay: 2.11s">[research]</text>
 <text x="139.6" y="229" class="t" textLength="33.6" style="animation-delay: 2.16s">Data</text>
 <text x="181.6" y="229" class="t" textLength="50.4" style="animation-delay: 2.20s">Mining</text>
@@ -132,8 +133,8 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 <text x="240.4" y="305" class="t" textLength="75.6" style="animation-delay: 4.06s">utilities</text>
 <text x="324.4" y="305" class="t" textLength="16.8" style="animation-delay: 4.09s">in</text>
 <text x="349.6" y="305" class="t" textLength="42.0" style="animation-delay: 4.13s">Swift</text>
-<g class="t" style="animation-delay: 4.46s"><text x="22.0" y="324" class="h2 b" textLength="33.6">C:\&gt;</text>
-<rect class="cur" x="64.0" y="311" width="7.4" height="16"/></g>
+<g class="t" style="animation-delay: 4.46s"><text x="22.0" y="324" class="h2 b" textLength="100.8">dzutrinh@mac</text><text x="131.2" y="324" class="h2 b">~</text><text x="148.0" y="324" class="h2 b">%</text>
+<rect class="cur" x="164.8" y="311" width="7.4" height="16"/></g>
 <g clip-path="url(#inside)"><g style="animation: tape 64s linear infinite">
 <text x="22.0" y="362" class="sec" textLength="33.6">2048</text>
 <text x="64.0" y="362" class="h3 b" textLength="25.2">*22</text>
@@ -153,48 +154,48 @@ text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'L
 <text x="904.0" y="362" class="sec" textLength="84.0">TP-RayCast</text>
 <text x="996.4" y="362" class="h3 b" textLength="16.8">*3</text>
 <text x="1021.6" y="362" class="dim" textLength="25.2">+++</text>
-<text x="1055.2" y="362" class="sec" textLength="84.0">AgentUsage</text>
-<text x="1147.6" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="1172.8" y="362" class="dim" textLength="25.2">+++</text>
-<text x="1206.4" y="362" class="sec" textLength="184.8">Bayer-Matrix-Generator</text>
-<text x="1399.6" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="1424.8" y="362" class="dim" textLength="25.2">+++</text>
-<text x="1458.4" y="362" class="sec" textLength="84.0">Calculator</text>
-<text x="1550.8" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="1576.0" y="362" class="dim" textLength="25.2">+++</text>
-<text x="1609.6" y="362" class="sec" textLength="75.6">CLI-Snake</text>
-<text x="1693.6" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="1718.8" y="362" class="dim" textLength="25.2">+++</text>
-<text x="1752.4" y="362" class="sec" textLength="33.6">2048</text>
-<text x="1794.4" y="362" class="h3 b" textLength="25.2">*22</text>
-<text x="1828.0" y="362" class="dim" textLength="25.2">+++</text>
-<text x="1861.6" y="362" class="sec" textLength="42.0">TMGDL</text>
-<text x="1912.0" y="362" class="h3 b" textLength="25.2">*18</text>
-<text x="1945.6" y="362" class="dim" textLength="25.2">+++</text>
-<text x="1979.2" y="362" class="sec" textLength="126.0">Color-Reduction</text>
-<text x="2113.6" y="362" class="h3 b" textLength="25.2">*12</text>
-<text x="2147.2" y="362" class="dim" textLength="25.2">+++</text>
-<text x="2180.8" y="362" class="sec" textLength="252.0">Plutonium-Caverns-Pascal-Port-</text>
-<text x="2441.2" y="362" class="h3 b" textLength="16.8">*4</text>
-<text x="2466.4" y="362" class="dim" textLength="25.2">+++</text>
-<text x="2500.0" y="362" class="sec" textLength="67.2">Sort-CLI</text>
-<text x="2575.6" y="362" class="h3 b" textLength="16.8">*3</text>
-<text x="2600.8" y="362" class="dim" textLength="25.2">+++</text>
-<text x="2634.4" y="362" class="sec" textLength="84.0">TP-RayCast</text>
-<text x="2726.8" y="362" class="h3 b" textLength="16.8">*3</text>
-<text x="2752.0" y="362" class="dim" textLength="25.2">+++</text>
-<text x="2785.6" y="362" class="sec" textLength="84.0">AgentUsage</text>
-<text x="2878.0" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="2903.2" y="362" class="dim" textLength="25.2">+++</text>
-<text x="2936.8" y="362" class="sec" textLength="184.8">Bayer-Matrix-Generator</text>
-<text x="3130.0" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="3155.2" y="362" class="dim" textLength="25.2">+++</text>
-<text x="3188.8" y="362" class="sec" textLength="84.0">Calculator</text>
-<text x="3281.2" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="3306.4" y="362" class="dim" textLength="25.2">+++</text>
-<text x="3340.0" y="362" class="sec" textLength="75.6">CLI-Snake</text>
-<text x="3424.0" y="362" class="h3 b" textLength="16.8">*1</text>
-<text x="3449.2" y="362" class="dim" textLength="25.2">+++</text>
+<text x="1055.2" y="362" class="sec" textLength="67.2">dzutrinh</text>
+<text x="1130.8" y="362" class="h3 b" textLength="16.8">*2</text>
+<text x="1156.0" y="362" class="dim" textLength="25.2">+++</text>
+<text x="1189.6" y="362" class="sec" textLength="84.0">AgentUsage</text>
+<text x="1282.0" y="362" class="h3 b" textLength="16.8">*1</text>
+<text x="1307.2" y="362" class="dim" textLength="25.2">+++</text>
+<text x="1340.8" y="362" class="sec" textLength="184.8">Bayer-Matrix-Generator</text>
+<text x="1534.0" y="362" class="h3 b" textLength="16.8">*1</text>
+<text x="1559.2" y="362" class="dim" textLength="25.2">+++</text>
+<text x="1592.8" y="362" class="sec" textLength="84.0">Calculator</text>
+<text x="1685.2" y="362" class="h3 b" textLength="16.8">*1</text>
+<text x="1710.4" y="362" class="dim" textLength="25.2">+++</text>
+<text x="1744.0" y="362" class="sec" textLength="33.6">2048</text>
+<text x="1786.0" y="362" class="h3 b" textLength="25.2">*22</text>
+<text x="1819.6" y="362" class="dim" textLength="25.2">+++</text>
+<text x="1853.2" y="362" class="sec" textLength="42.0">TMGDL</text>
+<text x="1903.6" y="362" class="h3 b" textLength="25.2">*18</text>
+<text x="1937.2" y="362" class="dim" textLength="25.2">+++</text>
+<text x="1970.8" y="362" class="sec" textLength="126.0">Color-Reduction</text>
+<text x="2105.2" y="362" class="h3 b" textLength="25.2">*12</text>
+<text x="2138.8" y="362" class="dim" textLength="25.2">+++</text>
+<text x="2172.4" y="362" class="sec" textLength="252.0">Plutonium-Caverns-Pascal-Port-</text>
+<text x="2432.8" y="362" class="h3 b" textLength="16.8">*4</text>
+<text x="2458.0" y="362" class="dim" textLength="25.2">+++</text>
+<text x="2491.6" y="362" class="sec" textLength="67.2">Sort-CLI</text>
+<text x="2567.2" y="362" class="h3 b" textLength="16.8">*3</text>
+<text x="2592.4" y="362" class="dim" textLength="25.2">+++</text>
+<text x="2626.0" y="362" class="sec" textLength="84.0">TP-RayCast</text>
+<text x="2718.4" y="362" class="h3 b" textLength="16.8">*3</text>
+<text x="2743.6" y="362" class="dim" textLength="25.2">+++</text>
+<text x="2777.2" y="362" class="sec" textLength="67.2">dzutrinh</text>
+<text x="2852.8" y="362" class="h3 b" textLength="16.8">*2</text>
+<text x="2878.0" y="362" class="dim" textLength="25.2">+++</text>
+<text x="2911.6" y="362" class="sec" textLength="84.0">AgentUsage</text>
+<text x="3004.0" y="362" class="h3 b" textLength="16.8">*1</text>
+<text x="3029.2" y="362" class="dim" textLength="25.2">+++</text>
+<text x="3062.8" y="362" class="sec" textLength="184.8">Bayer-Matrix-Generator</text>
+<text x="3256.0" y="362" class="h3 b" textLength="16.8">*1</text>
+<text x="3281.2" y="362" class="dim" textLength="25.2">+++</text>
+<text x="3314.8" y="362" class="sec" textLength="84.0">Calculator</text>
+<text x="3407.2" y="362" class="h3 b" textLength="16.8">*1</text>
+<text x="3432.4" y="362" class="dim" textLength="25.2">+++</text>
 </g></g>
 <rect x="0" y="30" width="800" height="351" fill="url(#scan)" clip-path="url(#window)"/>
 </svg>
